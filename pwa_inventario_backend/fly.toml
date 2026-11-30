@@ -1,0 +1,23 @@
+app = 'inventario-pwa-backend'
+primary_region = 'ord'
+
+[build]
+  dockerfile = 'Dockerfile'
+
+[env]
+  PORT = '8080'
+  APP_ENV = 'production'
+  APP_BASE_PATH = ''
+  FRONTEND_URL = 'https://inventario-pwa-opal.vercel.app'
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[vm]]
+  memory = '512mb'
+  cpu_kind = 'shared'
+  cpus = 1

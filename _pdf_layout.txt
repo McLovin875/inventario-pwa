@@ -1,0 +1,1340 @@
+=== PAGE 1 ===
+Universidad tecnológica de la costa
+ Ingenieria en Desarrollo y Gestión de software
+ Desarrollo Web Integral
+ Gestión de Inventario
+ Nombre del equipo:
+ Daniel de Leon Franco
+ Kevin Santiago Quintero Arreola
+ Victor Ariel Soto Rodriguez
+ Salvador Antonio Gonzalez Aguirre
+ Nombre del docente:
+ MIA. César Geovanni Machuca Pereida
+ Grupo
+ IDGS 92
+ 16/06/2026
+
+=== PAGE 2 ===
+1. índice General:
+1. índice General: 2
+2. índice de Imágenes 3
+3. Introducción 4
+4. Resumen: 4
+5. Problemática 4
+6. Justificación 5
+11. Objetivos 5
+ ● Objetivo General 5
+ ● Objetivos específicos. 5
+12. Estado del Arte. 6
+ ● Objetivos principales del estado del arte: 6
+ ● Características clave del estado del arte: 6
+ ● Importancia en la investigación del estado del arte: 7
+13. Metodología 7
+ Análisis de la Información 7
+ Entrevistas, encuestas y recopilación de información 7
+ Datos obtenidos y analizados 7
+ Metodología de Desarrollo 8
+ ○ Datos obtenidos y analizados. 9
+ ● Descripción de las tecnologías a implementar. 14
+ Aplicación Móvil (Desarrollo Nativo) 14
+ Frontend (Interfaz de Usuario) 15
+ Backend (Lógica del sistema) 15
+ Base de Datos (Gestión de la información) 16
+ Tecnologías de Identificación (NFC y QR) 17
+ ● Descripción de los tipos de usuarios que usarán la App Web/Móvil . 17
+ ● Procesos por tipo de usuario. 21
+ Usuario: Profesor 22
+ ● Diagrama de la Base de Datos. 25
+ ● SQL de la Base de Datos. 29
+ ○ Tablas y relaciones 29
+ ● Triggers y Disparadores 33
+ Diccionario de la Base de Datos. 36
+ 1. TABLA: area 36
+ 2. TABLA: tipo_profesor 37
+ 3. TABLA: persona 38
+ 4. TABLA: profesor 39
+ 5. TABLA: alumnos 40
+ 6. TABLA: edificio 40
+ 7. TABLA: tipo_aula 42
+ 8. TABLA: aula 42
+ 9. TABLA: tipos_bien 43
+ 10. TABLA: familias_articulos 43
+
+=== PAGE 3 ===
+11. TABLA: articulos 44
+ 12. TABLA: marcas 45
+ 13. TABLA: modelos 46
+ 14. TABLA: adscripcion 46
+ 15. TABLA: adscripcion_persona 47
+ 16. TABLA: motivo_de_movimiento 48
+ 17. TABLA: bienes (La tabla central) 49
+ 18. TABLA: prestamos 50
+ 19. TABLA: auditorias 51
+ 20. TABLA: auditoria_detalle 52
+ 21. TABLA: bitacora_movimientos 52
+ ● Consultas. 53
+ ○ Enunciados de Consultas para la base de datos y SQL de la solución de las
+ consultas. 53
+ 2. índice de Imágenes
+ 9
+ Imagen 1: Relación de bienes no.1 9
+ Imagen 2: Relación de bienes no.2 9
+ Imagen 3: Relación de bienes no.3 10
+ Imagen 4: Relación de bienes no.4 10
+ Imagen 5: Guia de llenado de la relación de bienes 11
+ Imagen 6: Movimiento de bienes no.1 11
+ Imagen 7: Movimiento de bienes no.2 12
+ Imagen 8: Guia de llenado de movimientos de bienes 12
+ Imagen 9: Modo de clasificación de bienes 13
+ Imagen 10: Resguardo de bienes 13
+ Imagen 11: Guia de llenado de resguardo de bienes 25
+ Imagen 12: Diagramas de la base de datos 28
+
+=== PAGE 4 ===
+3. Introducción
+ Actualmente, la gestión y control del inventario físico dentro de la Universidad
+ Tecnológica de la Costa representa un desafío logístico significativo. Los activos de
+ la institución (desde mobiliario básico hasta equipo tecnológico de alto valor) se
+ encuentran distribuidos en múltiples edificios, aulas y oficinas, lo que hace casi
+ imposible mantener un registro exacto de su ubicación y estado en tiempo real.
+ 4. Resumen:
+El proyecto consiste en el desarrollo de un sistema multiplataforma para la gestión y control
+del inventario físico de la Universidad Tecnológica de la Costa. Actualmente, la institución
+enfrenta problemas debido al uso de métodos manuales, lo que provoca pérdida de
+trazabilidad, errores en auditorías y falta de control sobre el estado y ubicación de los
+activos.
+Para solucionar esta problemática, se propone implementar un sistema basado en
+tecnologías como NFC y códigos QR, junto con una base de datos en PostgreSQL, que
+permita registrar, monitorear y auditar los bienes en tiempo real. Este sistema incluirá una
+aplicación móvil para la captura de datos en campo y una plataforma web para la
+administración y análisis de la información.
+Como resultado, se busca optimizar los procesos de auditoría, mejorar la toma de
+decisiones, fortalecer la responsabilidad sobre los activos y garantizar una gestión más
+eficiente, segura y escalable del patrimonio institucional.
+ 5. Problemática
+ La gestión de activos en la Universidad Tecnológica de la Costa enfrenta
+ actualmente un rezago tecnológico que impacta directamente en la eficiencia
+ operativa. El control de inventario se basa en procesos manuales o registros
+ estáticos (hojas de cálculo), lo que deriva en los siguientes conflictos:
+ ● Pérdida de Trazabilidad: El movimiento constante de mobiliario y equipo
+ tecnológico entre edificios y aulas genera "movimientos fantasma", invalidando los
+ registros existentes de forma casi inmediata.
+ ● Ineficiencia en Procesos de Auditoría: La verificación física requiere una inversión
+ excesiva de tiempo y es propensa a errores humanos, dificultando la detección de
+ activos fuera de su ubicación asignada.
+ ● Vulnerabilidad del Patrimonio: La falta de visibilidad sobre el estado real de los
+ equipos (activo, dañado o en reparación) y la ausencia de una asignación de
+ custodia clara a los docentes responsables, impide una rendición de cuentas
+ efectiva ante faltantes o daños.
+
+=== PAGE 5 ===
+6. Justificación
+ El desarrollo de este sistema se justifica por la necesidad apremiante de
+ transitar hacia una gestión inteligente de activos que garantice la integridad del
+ patrimonio institucional. La implementación de tecnologías de identificación por
+ proximidad (NFC) y códigos QR permitirá:
+ 7. Optimización de Recursos: Reducir drásticamente el tiempo invertido en
+ auditorías, permitiendo que el personal se enfoque en tareas de mayor valor.
+ 8. Toma de Decisiones Basada en Datos: Al utilizar una base de datos robusta en
+ PostgreSQL, la institución contará con un historial veraz y en tiempo real para la
+ planificación de mantenimientos o adquisiciones.
+ 9. Cultura de Responsabilidad: Al digitalizar la asignación de espacios a docentes, se
+ fortalece el compromiso de cuidado de los activos, disminuyendo los índices de
+ pérdida.
+ 10. Escalabilidad Tecnológica: Al diseñarse bajo una arquitectura modular, el sistema
+ tiene el potencial de expandirse desde una Prueba de Concepto (PoC) hasta cubrir
+ la totalidad de la infraestructura universitaria.
+ 11. Objetivos
+ ● Objetivo General
+ Desarrollar un sistema multiplataforma (Web y Móvil) para la gestión,
+ control y auditoría del inventario físico de la Universidad Tecnológica de la
+ Costa mediante tecnología NFC y códigos QR, utilizando una base de datos
+ escalable en PostgreSQL para garantizar la trazabilidad en tiempo real de
+ los activos, sus ubicaciones y responsables.
+ ● Objetivos específicos.
+ ○ Diseñar una arquitectura de base de datos relacional en PostgreSQL que
+ refleje la jerarquía organizacional de la institución (Edificios, Aulas, Activos y
+ Usuarios).
+ ○ Desarrollar una aplicación móvil con capacidad de lectura híbrida (NFC/QR)
+ para realizar auditorías de campo de manera ágil.
+ ○ Implementar un algoritmo de validación cruzada que detecte y notifique
+ discrepancias de ubicación al instante durante el escaneo de los activos.
+ ○ Crear un módulo web administrativo para la gestión de préstamos e historial
+ de movimientos, asegurando el registro de cada flujo de salida y entrada.
+ ○ Integrar un sistema de notificaciones automáticas para informar a los
+ docentes responsables sobre el estado de sus aulas y posibles faltantes.
+ ○ Desplegar una Prueba de Concepto (PoC) funcional en un aula seleccionada
+ para validar la eficiencia del sistema y su viabilidad técnica bajo la
+ supervisión académica.
+
+=== PAGE 6 ===
+12. Estado del Arte.
+ El Estado del Arte de esta investigación representa una revisión analítica y
+ crítica del conocimiento acumulado sobre los sistemas de gestión de activos y
+ tecnologías de identificación por radiofrecuencia (NFC) y respuesta rápida (QR)
+ hasta el año 2026. Este apartado sitúa el desarrollo del Sistema Integral de
+ Gestión y Auditoría de Inventario dentro del contexto tecnológico actual,
+ permitiendo conocer avances, tendencias y vacíos en la administración de
+ recursos universitarios.
+ ● Objetivos principales del estado del arte:
+ ·Evitar Duplicaciones: Se analizan soluciones existentes en el mercado
+ para asegurar que el desarrollo del equipo (Daniel, Chava, Ariel, Kevin,
+ Manuel y Luis) aporte una propuesta de valor única y no replique
+ sistemas que no se adaptan al entorno de la UTC.
+ Identificar Brechas: Se han detectado limitaciones en los sistemas
+ tradicionales (como la dependencia de hojas de cálculo o la falta de
+ validación en tiempo real), lo que justifica la creación de nuestro
+ algoritmo de detección de discrepancias.
+ Validar la Originalidad: La integración de PostgreSQL con una
+ arquitectura móvil dual (NFC/QR) se posiciona como una solución
+ innovadora y relevante para la institución.
+ Fundamentación Técnica: Proporciona el sustento necesario para la
+ elección de las herramientas de software y hardware utilizadas en la
+ Prueba de Concepto (PoC).
+ ● Características clave del estado del arte:
+ El presente Estado del Arte no es una mera lista de resúmenes; es un
+ análisis sistematizado bajo los siguientes criterios:
+ ● Vigencia: Se fundamenta en fuentes académicas y técnicas de los
+ últimos 3 a 5 años, asegurando el uso de protocolos de comunicación
+ y seguridad vigentes.
+ ● Criterios de Selección: Se incluyen artículos de ingeniería de
+ software, documentación oficial de PostgreSQL y casos de éxito en
+ Smart Campuses. Se excluyen fuentes sin validez técnica o software
+ propietario que no permita el análisis de su arquitectura.
+
+=== PAGE 7 ===
+● Estructura de Análisis: La información se organiza por niveles para
+ una comprensión integral:
+ ● Importancia en la investigación del estado del arte:
+Para nuestra formación en Ingeniería de Software, este apartado se define
+también como el Estado de la Técnica. Es el pilar fundamental que nos permite:
+ 1. Definir con precisión el problema de los "movimientos fantasma" en la UTC.
+ 2. Establecer el marco teórico para el uso de bases de datos escalables.
+ 3. Garantizar que la propuesta de solución sea técnica y económicamente
+ viable para ser supervisada por el MIA. César Geovanni Machuca Pereida.
+ 13. Metodología
+Análisis de la Información
+Entrevistas, encuestas y recopilación de información
+Para conocer las necesidades del sistema de gestión de inventario, se realizó una
+investigación mediante entrevistas informales al personal administrativo y docentes
+responsables de bienes institucionales. Además, se analizaron formatos físicos de control
+de inventario, resguardos, movimientos de bienes y reportes utilizados actualmente por la
+Universidad Tecnológica de la Costa.
+La información obtenida permitió identificar problemas como la pérdida de trazabilidad de
+los activos, errores en los registros, dificultad para realizar auditorías y falta de control sobre
+la ubicación de los bienes.
+Datos obtenidos y analizados
+A partir de la información recopilada se identificaron los siguientes requerimientos:
+ ● Registro y control de bienes institucionales.
+ ● Identificación de activos mediante tecnologías NFC y códigos QR.
+ ● Control de préstamos y devoluciones.
+ ● Gestión de usuarios con diferentes niveles de acceso.
+ ● Auditorías de inventario en tiempo real.
+ ● Generación de reportes para la toma de decisiones.
+ ● Historial de movimientos y cambios de estado de los activos.
+
+=== PAGE 8 ===
+Metodología de Desarrollo
+Para el desarrollo del proyecto se utilizará la metodología ágil Scrum, debido a que permite
+organizar el trabajo en ciclos cortos de desarrollo, facilitando la entrega continua de
+funcionalidades y la adaptación a cambios durante el proyecto.
+Las etapas del desarrollo serán:
+ 1. Planeación y levantamiento de requerimientos.
+ ○ Identificación de necesidades.
+ ○ Análisis de procesos actuales.
+ ○ Definición de funcionalidades.
+ 2. Diseño del sistema.
+ ○ Diseño de la base de datos PostgreSQL.
+ ○ Diseño de interfaces web y móvil.
+ ○ Definición de arquitectura del sistema.
+ 3. Desarrollo.
+ ○ Implementación del backend en PHP.
+ ○ Desarrollo del frontend en Angular.
+ ○ Desarrollo de la aplicación móvil en Kotlin.
+ ○ Integración de NFC y códigos QR.
+ 4. Pruebas.
+ ○ Pruebas unitarias.
+ ○ Pruebas de integración.
+ ○ Validación de lectura NFC y QR.
+ ○ Pruebas de funcionamiento de la base de datos.
+ 5. Implementación.
+ ○ Despliegue de la aplicación.
+ ○ Configuración de usuarios.
+ ○ Carga inicial de inventario.
+ 6. Evaluación.
+ ○ Verificación del cumplimiento de objetivos.
+ ○ Evaluación del rendimiento del sistema.
+ ○ Identificación de mejoras futuras.
+Esta metodología permitirá desarrollar una solución funcional, escalable y segura para
+mejorar la gestión y auditoría de inventarios dentro de la Universidad Tecnológica de la
+Costa.
+
+=== PAGE 9 ===
+○ Datos obtenidos y analizados.
+ Imagen 1: Relación de bienes no.1
+ Imagen 2: Relación de bienes no.2
+
+=== PAGE 10 ===
+Imagen 3: Relación de bienes no.3
+ Imagen 4: Relación de bienes no.4
+
+=== PAGE 11 ===
+Imagen 5: Guia de llenado de la relación de bienes
+ Imagen 6: Movimiento de bienes no.1
+
+=== PAGE 12 ===
+Imagen 7: Movimiento de bienes no.2
+ Imagen 8: Guia de llenado de movimientos de bienes
+
+=== PAGE 13 ===
+Imagen 9: Modo de clasificación de bienes
+ Imagen 10: Resguardo de bienes
+
+=== PAGE 14 ===
+Imagen 11: Guia de llenado de resguardo de bienes
+ ● Descripción de las tecnologías a implementar.
+Aplicación Móvil (Desarrollo Nativo)
+La aplicación móvil será desarrollada utilizando Kotlin, el lenguaje de programación
+moderno y preferido por Google para el desarrollo nativo en Android. Kotlin permitirá
+aprovechar al máximo el hardware de los dispositivos móviles, garantizando un rendimiento
+óptimo y una integración fluida con los sensores necesarios para el proyecto.
+El objetivo principal de la aplicación móvil es servir como la herramienta de campo para los
+docentes y auditores, permitiendo la captura de datos en el lugar físico donde se encuentran
+los activos.
+Funcionalidades principales:
+ ● Gestión de Sensores (NFC y Cámara): Implementación de librerías nativas para la
+ lectura de etiquetas NFC por proximidad y el escaneo de códigos QR mediante la
+ cámara del dispositivo.
+ ● Consumo de API REST: Comunicación asíncrona con el backend desarrollado en
+ PHP para enviar y recibir datos en formato JSON en tiempo real.
+ ● Interfaz de Usuario Moderna: Uso de Jetpack Compose o XML para crear una
+ experiencia de usuario fluida, intuitiva y adaptada a diferentes resoluciones de
+ pantalla.
+
+=== PAGE 15 ===
+● Validación Local de Datos: Procesamiento inmediato de la información escaneada
+ para alertar al usuario sobre discrepancias de ubicación sin depender
+ exclusivamente de la latencia de red.
+Ventajas competitivas de Kotlin:
+ ● Seguridad de Tipos (Null Safety): Reduce drásticamente los errores de ejecución
+ (crashes) al gestionar de forma segura los valores nulos, lo que garantiza una
+ aplicación estable en procesos críticos de auditoría.
+ ● Interoperabilidad: Capacidad de utilizar librerías existentes de Java si fuera
+ necesario para funciones específicas de hardware.
+ ● Código Conciso y Mantenible: Facilita la implementación de lógica compleja en
+ menos líneas de código, acelerando el ciclo de desarrollo de la Prueba de Concepto
+ (PoC).
+ ● Rendimiento Nativo: A diferencia de las soluciones híbridas, Kotlin ofrece acceso
+ directo a las APIs de Android, lo que es vital para la respuesta instantánea requerida
+ al leer múltiples etiquetas NFC.
+Frontend (Interfaz de Usuario)
+El frontend será desarrollado utilizando Angular 17, un framework moderno basado en
+TypeScript que permite crear aplicaciones web dinámicas, estructuradas y escalables.
+Angular 17 facilitará la construcción de una interfaz intuitiva para los diferentes tipos de
+usuarios del sistema, permitiendo la gestión eficiente de activos, consultas, reportes y
+auditorías. Además, su arquitectura basada en componentes favorece la reutilización de
+código y el mantenimiento del sistema.
+Entre sus principales ventajas se encuentran:
+ ● Desarrollo modular mediante componentes
+ ● Enrutamiento para navegación entre vistas
+ ● Manejo de formularios reactivos
+ ● Integración sencilla con APIs REST
+ ● Alto rendimiento en aplicaciones empresariales
+La interfaz será responsiva, permitiendo su uso tanto en computadoras como en
+dispositivos móviles.
+Backend (Lógica del sistema)
+
+=== PAGE 16 ===
+El backend será desarrollado en PHP, encargado de gestionar la lógica del sistema,
+procesar las solicitudes del frontend y comunicarse con la base de datos.
+Se implementará una arquitectura basada en servicios (API REST), donde el sistema podrá:
+ ● Gestionar usuarios y autenticación
+ ● Registrar activos (altas, bajas, modificaciones)
+ ● Controlar préstamos y devoluciones
+ ● Validar información en tiempo real
+ ● Generar reportes del inventario
+Para mejorar la seguridad del sistema, se implementarán:
+ ● Encriptación de contraseñas (por ejemplo, usando bcrypt)
+ ● Validación de datos en servidor
+ ● Control de acceso basado en roles de usuario
+PHP se selecciona por su facilidad de integración con bases de datos, amplia
+documentación y compatibilidad con servidores web.
+Base de Datos (Gestión de la información)
+Para el almacenamiento de la información se utilizará PostgreSQL 16, un sistema de
+gestión de bases de datos relacional robusto y confiable.
+La base de datos estará diseñada para representar la estructura organizacional de la
+institución, incluyendo:
+ ● Edificios
+ ● Aulas
+ ● Personal
+ ● Activos
+ ● Movimientos (préstamos y devoluciones)
+
+=== PAGE 17 ===
+Se implementarán:
+ ● Claves primarias y foráneas
+ ● Restricciones de integridad (CHECK, NOT NULL, UNIQUE)
+ ● Triggers para automatizar procesos como la actualización de ubicaciones
+ ● Consultas optimizadas para auditorías y reportes
+Esto permitirá garantizar la integridad, consistencia y seguridad de los datos.
+Tecnologías de Identificación (NFC y QR)
+El sistema integrará tecnologías de identificación automática para mejorar el control de
+inventarios:
+ ● Códigos QR: Permiten identificar activos mediante escaneo con cámara.
+ ● NFC (Near Field Communication): Facilita la lectura por proximidad, permitiendo
+ registrar movimientos de manera rápida y sin contacto.
+Estas tecnologías estarán vinculadas a la base de datos, permitiendo:
+ ● Consultar información en tiempo real
+ ● Validar ubicaciones
+ ● Detectar inconsistencias durante auditorías
+ ● Descripción de los tipos de usuarios que usarán la App Web/Móvil .
+Tipos Usuario
+Alumnos
+Los alumnos participan en el sistema de manera limitada, enfocándose principalmente en la
+solicitud y uso temporal de activos institucionales, sin intervenir en la gestión interna del
+inventario.
+Actividades dentro de la app:
+
+=== PAGE 18 ===
+● Solicitar préstamos de equipo (por ejemplo: laptops, proyectores, material didáctico).
+ ● Consultar la disponibilidad de activos para préstamo.
+ ● Visualizar el estado de sus solicitudes (pendiente, aprobado o rechazado).
+ ● Consultar el historial de préstamos realizados.
+ ● Confirmar la recepción del equipo asignado.
+ ● Registrar la devolución del equipo (según el flujo definido).
+ ● Recibir notificaciones sobre fechas de entrega o retrasos.
+Tipo de acceso:
+ Acceso limitado (solo solicitudes y consultas personales).
+Profesores
+El profesor utiliza la aplicación principalmente para consultar y validar los bienes asignados
+a su aula o área de trabajo. A través del sistema, verifica la existencia física de los activos,
+revisa su estado, participa en procesos de préstamo como responsable y reporta cualquier
+inconsistencia detectada.
+Actividades dentro de la app:
+ ● Consultar los activos asignados a su aula.
+ ● Verificar la existencia física de los bienes.
+ ● Escanear activos mediante NFC o QR durante auditorías.
+ ● Revisar el estado físico de los equipos.
+ ● Ser registrados como responsables en préstamos.
+ ● Reportar daños, pérdidas o inconsistencias.
+Tipo de acceso:
+ Acceso de consulta y validación (solo lectura con interacción limitada).
+
+=== PAGE 19 ===
+Administrativos
+El usuario administrativo utiliza la aplicación web y móvil para operar el sistema de
+inventario. Desde la plataforma, registra y actualiza activos, gestiona préstamos y
+devoluciones, realiza auditorías mediante escaneo de códigos QR o NFC, y consulta
+reportes, asegurando el control y la correcta ubicación de los bienes.
+Funciones principales:
+ ● Registrar nuevos activos en el sistema.
+ ● Gestionar préstamos de bienes entre aulas o responsables.
+ ● Registrar devoluciones de activos.
+ ● Actualizar el estado físico de los bienes.
+ ● Asignar y actualizar ubicaciones de los activos.
+ ● Realizar auditorías mediante el escaneo de códigos NFC o QR.
+ ● Consultar historiales y reportes operativos.
+Nivel de acceso:
+ ● Acceso operativo con permisos de inserción, actualización y consulta sobre
+ inventario y movimientos.
+Directivos
+El usuario directivo utiliza la aplicación web como herramienta de análisis y supervisión.
+Mediante la plataforma, consulta reportes generales, revisa la distribución y estado de los
+activos, analiza los movimientos registrados y verifica la asignación de responsables para
+apoyar la toma de decisiones.
+Actividades dentro de la app:
+ ● Consultar reportes generales del inventario.
+ ● Analizar la distribución de activos por edificio o área.
+
+=== PAGE 20 ===
+● Revisar el historial de préstamos y devoluciones.
+ ● Verificar la asignación de responsables.
+ ● Evaluar el estado físico del inventario institucional.
+Tipo de acceso:
+ Acceso de solo lectura con privilegios de análisis.
+Administrador principal
+El administrador principal utiliza la aplicación web para gestionar y controlar todos los
+aspectos del sistema. A través de la plataforma, crea y administra usuarios, configura los
+catálogos institucionales, supervisa el estado general del sistema y garantiza la seguridad
+de la información mediante el control de accesos y la realización de respaldos.
+Actividades dentro de la app:
+ ● Crear, modificar y desactivar cuentas de usuario.
+ ● Asignar roles y permisos de acceso.
+ ● Administrar la información del personal institucional.
+ ● Configurar catálogos base (edificios, aulas, carreras, puestos, clasificaciones).
+ ● Supervisar la integridad de la base de datos.
+ ● Realizar respaldos y recuperación de información.
+ ● Monitorear el funcionamiento general del sistema.
+Tipo de acceso:
+ Acceso total (superusuario).
+
+=== PAGE 21 ===
+● Procesos por tipo de usuario.
+ Usuario: Administrador Principal del Sistema
+ No. Proceso Descripción del Proceso
+ 01 Alta de Usuarios Registrar nuevas cuentas en la tabla
+ usuarios, asignando usuario, contraseña
+ cifrada, matrícula del encargado y estado.
+ Garantiza acceso solo a personal
+ autorizado.
+ 02 Modificación de Usuarios Actualizar datos de usuarios (usuario,
+ contraseña, estado o encargado). Permite
+ mantener actualizada la información de
+ acceso.
+ 03 Baja o Desactivación de Desactivar usuarios mediante el campo
+ Usuarios estado para evitar accesos no autorizados
+ sin eliminar registros.
+ 04 Gestión de Personal Administrar registros en la tabla personal,
+ incluyendo altas, modificaciones y
+ asignación de puestos y carreras.
+ 05 Configuración de Catálogos Gestionar tablas base como puestos,
+ edificios, carreras,
+ clasificaciones y aulas.
+ 06 Asignación de Responsables Definir responsables en aulas y relaciones
+ en carrera_personal y
+ edificio_direccion.
+ 07 Supervisión del Sistema Verificar funcionamiento general, integridad
+ de datos y relaciones entre tablas.
+ 08 Seguridad del Sistema Controlar accesos, estados de registros y
+ protección de datos.
+ 09 Gestión de Respaldos Realizar copias de seguridad y
+ recuperación de la base de datos.
+ Usuario: Administrativo
+ No. Proceso Descripción del Proceso
+
+=== PAGE 22 ===
+01 Registro de Activos Insertar nuevos bienes en la tabla
+ inmuebles con sus datos técnicos,
+ ubicación y clasificación.
+ 02 Actualización de Activos Modificar información de bienes como
+ estado físico, descripción o ubicación.
+ 03 Registro de Préstamos Crear registros en prestamos, definiendo
+ responsable, destinatario, motivo y
+ ubicación destino.
+ 04 Control de Ubicación Ejecutar movimientos donde el sistema
+ Automática actualiza automáticamente la ubicación
+ mediante triggers.
+ 05 Registro de Devoluciones Insertar registros en devoluciones,
+ devolviendo el bien a su ubicación original
+ automáticamente.
+ 06 Auditoría de Inventario Verificar existencia de bienes mediante
+ consultas o escaneo NFC/QR.
+ 07 Consulta de Inventario Consultar bienes por aula, edificio o
+ estado.
+ 08 Gestión de Ubicaciones Asignar o actualizar aulas y edificios donde
+ se encuentran los bienes.
+ 09 Generación de Reportes Consultar historial de préstamos,
+ devoluciones e inventario actual.
+ Usuario: Profesor
+ No. Proceso Descripción del Proceso
+ 01 Consulta de Bienes Visualizar bienes asignados mediante la
+ Asignados tabla prestamos donde es destinatario.
+ 02 Verificación de Inventario Validar existencia física de los bienes en su
+ aula o área asignada.
+ 03 Consulta de Ubicación Verificar ubicación actual de los bienes en
+ la tabla inmuebles.
+ 04 Participación en Préstamos Ser registrado como destinatario en
+ movimientos de bienes.
+ 05 Reporte de Incidencias Informar daños, pérdidas o inconsistencias
+ detectadas en los activos.
+ 06 Consulta de Estado Físico Revisar condiciones de los bienes
+
+=== PAGE 23 ===
+asignados (Bueno, Malo, Reparación).
+ Usuario: Directivo
+ No. Proceso Descripción del Proceso
+ 01 Consulta General de Visualizar todos los bienes registrados en
+ Inventario el sistema por edificio o área.
+ 02 Supervisión por Ubicación Analizar distribución de activos por aulas y
+ edificios.
+ 03 Consulta de Movimientos Revisar préstamos y devoluciones
+ registrados en el sistema.
+ 04 Análisis de Responsables Verificar qué personal tiene asignados los
+ bienes.
+ 05 Consulta de Reportes Generar reportes estratégicos para toma
+ de decisiones.
+ 06 Supervisión de Estado de Evaluar condiciones físicas del inventario
+ Bienes institucional.
+ Usuario: Alumno
+ No. Proceso Descripción del Proceso
+ 01 Registro / Inicio de Sesión Acceder al sistema mediante credenciales
+ institucionales para utilizar los servicios de
+ préstamo.
+ 02 Consulta de Equipos Visualizar los bienes disponibles para
+ Disponibles préstamo filtrando por tipo, disponibilidad o
+ ubicación.
+ 03 Consulta de Detalle de Revisar información específica del activo
+ Equipo como descripción, estado físico y
+ condiciones de uso.
+ 04 Solicitud de Préstamo Registrar una solicitud indicando el equipo
+ requerido, motivo y periodo de uso.
+ 05 Edición o Cancelación de Modificar o cancelar una solicitud antes de
+ Solicitud ser aprobada por el administrativo.
+ 06 Seguimiento de Solicitudes Consultar el estado de sus solicitudes
+ (Pendiente, Aprobado o Rechazado).
+ 07 Recepción de Equipo Confirmar dentro de la aplicación la
+ recepción del bien asignado.
+
+=== PAGE 24 ===
+08 Uso del Equipo Hacer uso del activo durante el tiempo
+ autorizado bajo responsabilidad del
+ usuario.
+ 09 Notificaciones Recibir avisos sobre aprobación, rechazo,
+ fechas de entrega o retrasos en la
+ devolución.
+ 10 Devolución de Equipo Registrar la devolución del bien al finalizar
+ el periodo de uso.
+ 11 Confirmación de Devolución Validar que el equipo fue entregado
+ correctamente y sin incidencias.
+ 12 Consulta de Historial Visualizar el historial de préstamos
+ realizados y su estado.
+ 13 Reporte de Incidencias Reportar fallas, daños o problemas
+ detectados durante el uso del equipo.
+
+=== PAGE 25 ===
+● Diagrama de la Base de Datos.
+
+=== PAGE 26 ===
+
+
+=== PAGE 27 ===
+
+
+=== PAGE 28 ===
+Imagen 12: Diagramas de la base de datos
+
+=== PAGE 29 ===
+● SQL de la Base de Datos.
+ ○ Tablas y relaciones
+CREATE TABLE area (
+ cve_area INT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+ cve_area_padre INT NULL,
+ abreviatura VARCHAR(5) NOT NULL,
+ nombre VARCHAR(60) NOT NULL,
+ activo BOOLEAN NOT NULL DEFAULT TRUE
+);
+CREATE TABLE tipo_profesor (
+ cve_tipo_profesor INT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+ nombre VARCHAR(30) NOT NULL,
+ descripcion TEXT
+);
+CREATE TABLE persona (
+ cve_persona INT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+ nombre VARCHAR(50) NOT NULL,
+ apellido_paterno VARCHAR(35),
+ apellido_materno VARCHAR(35),
+ cve_carrera INT,
+ cve_nivel_estudio INT,
+ fecha_alta TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE edificio (
+ cve_edificio INT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+ nombre VARCHAR(80),
+ abreviatura VARCHAR(5),
+ activo BOOLEAN DEFAULT TRUE
+);
+CREATE TABLE tipo_aula (
+ cve_tipo_aula INT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+ nombre VARCHAR(45) NOT NULL
+);
+
+=== PAGE 30 ===
+CREATE TABLE tipos_bien (
+ cve_tipo INT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+ clave VARCHAR(2) NOT NULL,
+ nombre VARCHAR(100) NOT NULL
+);
+CREATE TABLE marcas (
+ cve_marca INT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+ nombre_marca VARCHAR(50) NOT NULL UNIQUE
+);
+CREATE TABLE motivo_de_movimiento (
+ cve_motivo INT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+ nombre_motivo VARCHAR(50) NOT NULL,
+ requiere_aprobacion BOOLEAN DEFAULT FALSE
+);
+-- ==========================================
+-- 3. TABLAS CON REFERENCIAS (Nivel 1)
+-- ==========================================
+CREATE TABLE profesor (
+ cve_profesor INT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+ cve_persona INT NOT NULL REFERENCES persona(cve_persona),
+ cve_tipo_profesor INT NOT NULL REFERENCES tipo_profesor(cve_tipo_profesor),
+ cve_area INT REFERENCES area(cve_area),
+ activo BOOLEAN NOT NULL DEFAULT TRUE
+);
+CREATE TABLE alumnos (
+ cve_alumno INT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+ cve_persona INT NOT NULL REFERENCES persona(cve_persona),
+ matricula VARCHAR(15) NOT NULL,
+ fecha_inscrito DATE NOT NULL,
+ inscrito BOOLEAN NOT NULL,
+ activo BOOLEAN NOT NULL DEFAULT TRUE
+);
+CREATE TABLE aula (
+
+=== PAGE 31 ===
+cve_aula INT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+ cve_edificio INT NOT NULL REFERENCES edificio(cve_edificio),
+ cve_tipo_aula INT NOT NULL REFERENCES tipo_aula(cve_tipo_aula),
+ nombre VARCHAR(30) NOT NULL,
+ capacidad SMALLINT
+);
+CREATE TABLE familias_articulos (
+ cve_familia INT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+ clave VARCHAR(2) NOT NULL,
+ nombre VARCHAR(100) NOT NULL,
+ cve_tipo INT REFERENCES tipos_bien(cve_tipo)
+);
+CREATE TABLE modelos (
+ cve_modelo INT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+ nombre_modelo VARCHAR(100) NOT NULL,
+ cve_marca INT REFERENCES marcas(cve_marca),
+ descripcion TEXT
+);
+CREATE TABLE adscripcion (
+ cve_adscripcion INT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+ clave_adscripcion VARCHAR(20) NOT NULL UNIQUE,
+ nombre_adscripcion VARCHAR(50) NOT NULL,
+ estado BOOLEAN DEFAULT TRUE,
+ fecha_registro DATE DEFAULT CURRENT_DATE
+);
+-- ==========================================
+-- 4. TABLAS CON REFERENCIAS (Nivel 2)
+-- ==========================================
+CREATE TABLE articulos (
+ cve_articulo INT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+ clave VARCHAR(4) NOT NULL,
+ nombre VARCHAR(100) NOT NULL,
+ cve_familia INT REFERENCES familias_articulos(cve_familia)
+);
+
+=== PAGE 32 ===
+CREATE TABLE adscripcion_persona (
+ cve_adscripcion_persona INT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+ cve_adscripcion INT NOT NULL REFERENCES adscripcion(cve_adscripcion),
+ cve_persona INT NOT NULL REFERENCES persona(cve_persona),
+ activo BOOLEAN DEFAULT TRUE,
+ fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+-- ==========================================
+-- 5. TABLA DE BIENES (Inventario Central)
+-- ==========================================
+CREATE TABLE bienes (
+ cve_bien INT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+ nombre VARCHAR(100) NOT NULL,
+ nfc VARCHAR(50),
+ codigo_qr VARCHAR(255),
+ no_serie VARCHAR(50) UNIQUE,
+ no_factura VARCHAR(50),
+ descripcion TEXT,
+ cve_modelo INT REFERENCES modelos(cve_modelo),
+ cve_articulo INT REFERENCES articulos(cve_articulo),
+ costo_unitario DECIMAL(10, 2),
+ cve_aula INT REFERENCES aula(cve_aula),
+ estado_fisico VARCHAR(20), -- 'bueno', 'malo', 'reparacion'
+ estado_prestamo VARCHAR(20) DEFAULT 'disponible',
+ activo BOOLEAN DEFAULT TRUE,
+ fecha_registro DATE DEFAULT CURRENT_DATE
+);
+-- ==========================================
+-- 6. OPERACIONES (Movimientos)
+-- ==========================================
+CREATE TABLE auditorias (
+ cve_auditoria INT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+ fecha_auditoria DATE DEFAULT CURRENT_DATE,
+ cve_auditor INT REFERENCES persona(cve_persona),
+ observaciones_generales TEXT
+
+=== PAGE 33 ===
+);
+CREATE TABLE auditoria_detalle (
+ cve_auditoria_det INT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+ cve_auditoria INT REFERENCES auditorias(cve_auditoria),
+ cve_bien INT REFERENCES bienes(cve_bien),
+ encontrado BOOLEAN,
+ estado_encontrado VARCHAR(50)
+);
+CREATE TABLE prestamos (
+ cve_prestamo INT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+ cve_bien INT NOT NULL REFERENCES bienes(cve_bien),
+ cve_persona_solicita INT NOT NULL REFERENCES persona(cve_persona),
+ fecha_solicitud TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ fecha_devolucion_pactada TIMESTAMP,
+ fecha_devolucion_real TIMESTAMP NULL,
+ estado_prestamo VARCHAR(20) DEFAULT 'pendiente'
+);
+CREATE TABLE bitacora_movimientos (
+ cve_movimiento INT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+ cve_bien INT REFERENCES bienes(cve_bien),
+ cve_motivo INT REFERENCES motivo_de_movimiento(cve_motivo),
+ cve_persona_accion INT REFERENCES persona(cve_persona),
+ fecha_movimiento TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ observaciones TEXT
+);
+ ● Triggers y Disparadores
+CREATE OR REPLACE FUNCTION fn_trg_actualizar_estado_prestamo()
+RETURNS TRIGGER AS $$
+BEGIN
+ IF (NEW.estado_prestamo = 'aprobado') THEN
+ UPDATE bienes SET estado_prestamo = 'prestado' WHERE cve_bien =
+NEW.cve_bien;
+ ELSIF (NEW.estado_prestamo = 'devuelto') THEN
+ UPDATE bienes SET estado_prestamo = 'disponible' WHERE cve_bien =
+NEW.cve_bien;
+ END IF;
+ RETURN NEW;
+
+=== PAGE 34 ===
+END;
+$$ LANGUAGE plpgsql;
+CREATE TRIGGER trg_actualizar_estado_prestamo
+AFTER UPDATE ON prestamos
+FOR EACH ROW
+EXECUTE FUNCTION fn_trg_actualizar_estado_prestamo();
+-- B. Log automático de cambios de estado físico
+CREATE OR REPLACE FUNCTION fn_trg_log_estado_fisico()
+RETURNS TRIGGER AS $$
+BEGIN
+ INSERT INTO bitacora_movimientos (cve_bien, cve_motivo, cve_persona_accion,
+fecha_movimiento, observaciones)
+ VALUES (NEW.cve_bien, 1, 1, CURRENT_TIMESTAMP, 'El estado físico cambió a: ' ||
+NEW.estado_fisico);
+ RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+CREATE TRIGGER trg_log_estado_fisico
+AFTER UPDATE ON bienes
+FOR EACH ROW
+WHEN (OLD.estado_fisico IS DISTINCT FROM NEW.estado_fisico)
+EXECUTE FUNCTION fn_trg_log_estado_fisico();
+-- ==========================================
+-- 8. REGISTROS DE PRUEBA
+-- ==========================================
+INSERT INTO area (cve_area_padre, abreviatura, nombre) VALUES (NULL, 'DIR',
+'Dirección General'), (1, 'SIST', 'Sistemas');
+INSERT INTO tipo_profesor (nombre) VALUES ('TC'), ('AS');
+INSERT INTO persona (nombre, apellido_paterno, apellido_materno) VALUES ('Juan',
+'Perez', 'Lopez'), ('Maria', 'Gomez', 'Cruz'), ('Carlos', 'Ruiz', 'Mendez');
+INSERT INTO profesor (cve_persona, cve_tipo_profesor, cve_area) VALUES (1, 1, 2);
+INSERT INTO alumnos (cve_persona, matricula, fecha_inscrito, inscrito) VALUES (3,
+'202200123', '2022-08-15', TRUE);
+INSERT INTO edificio (nombre, abreviatura) VALUES ('Edificio A', 'ED-A');
+INSERT INTO tipo_aula (nombre) VALUES ('Aula Normal'), ('Laboratorio');
+INSERT INTO aula (cve_edificio, cve_tipo_aula, nombre, capacidad) VALUES (1, 1, 'Aula
+A-101', 30);
+INSERT INTO tipos_bien (clave, nombre) VALUES ('MC', 'Cómputo');
+INSERT INTO familias_articulos (clave, nombre, cve_tipo) VALUES ('EQ', 'Equipos', 1);
+INSERT INTO articulos (clave, nombre, cve_familia) VALUES ('LAP', 'Laptop', 1);
+INSERT INTO marcas (nombre_marca) VALUES ('Dell');
+INSERT INTO modelos (nombre_modelo, cve_marca) VALUES ('Latitude', 1);
+INSERT INTO adscripcion (clave_adscripcion, nombre_adscripcion) VALUES ('ADS-001',
+'Sistemas');
+
+=== PAGE 35 ===
+INSERT INTO motivo_de_movimiento (nombre_motivo, requiere_aprobacion) VALUES
+('Cambio de estado', FALSE), ('Préstamo', TRUE);
+INSERT INTO bienes (nombre, no_serie, cve_modelo, cve_articulo, cve_aula, estado_fisico)
+VALUES ('Laptop Dell Juan', 'SN-98765', 1, 1, 1, 'bueno');
+INSERT INTO prestamos (cve_bien, cve_persona_solicita, fecha_devolucion_pactada)
+VALUES (1, 3, CURRENT_TIMESTAMP + INTERVAL '7 days');
+
+=== PAGE 36 ===
+Diccionario de la Base de Datos.
+1. TABLA: area
+Campo: cve_area
+ ● Definición de Negocio: Código numérico que identifica de forma única a cada
+ departamento o unidad administrativa de la institución.
+ ● Tipo de Dato: Numérico (Entero).
+ ● Formato y Longitud: Autoincremental (Identity).
+ ● Restricciones: Clave Primaria (PK), Obligatorio (NOT NULL).
+ ● Relaciones: Es la base para las tablas profesor y para la jerarquía interna de la
+ misma tabla.
+ ● Origen y Responsables: Generado por el sistema al dar de alta una nueva unidad.
+ Responsable: Dirección Administrativa. Actualización: Muy baja (solo en
+ reestructuraciones).
+Campo: cve_area_padre
+ ● Definición de Negocio: Identificador que indica si el área actual depende de otra
+ superior (ej. "Sistemas" depende de "Dirección").
+ ● Tipo de Dato: Numérico (Entero).
+ ● Formato y Longitud: Entero.
+ ● Restricciones: Permite Nulos (NULL) si es un área de máximo nivel.
+ ● Relaciones: Clave Foránea (FK) que apunta a la misma tabla area(cve_area).
+ ● Origen y Responsables: Definido por el organigrama institucional. Actualización:
+ Ocasional.
+ ● Campo: nombre
+ ● Definición de Negocio: Nombre oficial de la oficina o departamento para fines de
+ reportes de ubicación de bienes.
+ ● Tipo de Dato: Texto.
+ ● Formato y Longitud: VARCHAR(60).
+
+=== PAGE 37 ===
+● Restricciones: Obligatorio (NOT NULL).
+ ● Relaciones: Atributo descriptivo.
+ ● Origen y Responsables: Personal de Recursos Humanos o Administrativo.
+ Actualización: Ocasional.
+2. TABLA: tipo_profesor
+ ● Campo: cve_tipo_profesor
+ ● Definición de Negocio: Identificador único de la categoría contractual del docente.
+ ● Tipo de Dato: Numérico (Entero).
+ ● Formato y Longitud: Autoincremental.
+ ● Restricciones: Clave Primaria (PK).
+ ● Relaciones: Conecta con la tabla profesor.
+ ● Origen y Responsables: Departamento de Personal. Frecuencia: Casi nunca cambia.
+ ● Campo: nombre
+ ● Definición de Negocio: Etiqueta del tipo de contrato (ej. "Tiempo Completo",
+ "Asignatura").
+ ● Tipo de Dato: Texto.
+ ● Formato y Longitud: VARCHAR(30).
+ ● Restricciones: Obligatorio (NOT NULL).
+ ● Relaciones: Atributo descriptivo.
+ ● Origen y Responsables: Normativa interna de la institución. Actualización: Muy baja.
+
+=== PAGE 38 ===
+3. TABLA: persona
+Campo: cve_persona
+ ● Definición de Negocio: ID único para cada ser humano registrado en el sistema. Es
+ el "pivote" central de toda la base de datos.
+ ● Tipo de Dato: Numérico (Entero).
+ ● Formato y Longitud: Autoincremental.
+ ● Restricciones: Clave Primaria (PK).
+ ● Relaciones: Es FK en alumnos, profesor, prestamos, auditorias y
+ bitacora_movimientos.
+ ● Origen y Responsables: Registro inicial en el sistema. Frecuencia: Alta (cada nuevo
+ ingreso).
+ ● Campo: nombre
+ ● Definición de Negocio: Nombre o nombres de pila de la persona para identificación
+ en vales de resguardo.
+ ● Tipo de Dato: Texto.
+ ● Formatos y Longitud: VARCHAR(50).
+ ● Restricciones: Obligatorio (NOT NULL).
+ ● Relaciones: Atributo descriptivo.
+ ● Origen y Responsables: Captura de datos personales. Actualización: Solo por
+ corrección.
+Campo: fecha_alta
+ ● Definición de Negocio: Marca de tiempo que indica exactamente cuándo se creó el
+ perfil del usuario.
+ ● Tipo de Dato: Fecha y Hora (Timestamp).
+ ● Formato y Longitud: TIMESTAMP (YYYY-MM-DD HH:MM:SS).
+ ● Restricciones: Valor predeterminado: CURRENT_TIMESTAMP.
+ ● Relaciones: Atributo de auditoría.
+
+=== PAGE 39 ===
+● Origen y Responsables: Automático por el servidor de base de datos. Frecuencia: Al
+ insertar.
+4. TABLA: profesor
+Campo: cve_profesor
+ ● Definición de Negocio: Identificador interno único para el personal docente. Permite
+ diferenciar la ficha laboral de la ficha personal.
+ ● Tipo de Dato: Numérico (Entero).
+ ● Formato y Longitud: Autoincremental.
+ ● Restricciones: Clave Primaria (PK), Obligatorio.
+ ● Relaciones: Es el identificador principal para asignar resguardos de equipo a un
+ docente.
+ ● Origen y Responsables: Recursos Humanos / Coordinación Académica.
+ Actualización: Al contratar personal nuevo.
+ ● Campo: cve_persona
+ ● Definición de Negocio: Vínculo obligatorio con los datos generales (nombre,
+ apellidos) de la tabla maestra de personas.
+ ● Tipo de Dato: Numérico (Entero).
+ ● Formato y Longitud: Entero.
+ ● Restricciones: Clave Foránea (FK), Obligatorio. No puede haber un profesor que no
+ sea primero una "persona".
+ ● Relaciones: Conecta con persona(cve_persona).
+ ● Origen y Responsables: Sistema de Control de Personal. Actualización: Única vez.
+Campo: cve_area
+ ● Definición de Negocio: Departamento al que está adscrito el profesor (ej. el profesor
+ Juan pertenece al área de "Sistemas").
+ ● Tipo de Dato: Numérico (Entero).
+ ● Formato y Longitud: Entero.
+
+=== PAGE 40 ===
+● Restricciones: Clave Foránea (FK). Puede ser nulo si el profesor es externo o no
+ tiene área fija.
+ ● Relaciones: Conecta con area(cve_area).
+ ● Origen y Responsables: Estructura orgánica institucional. Actualización: Por cambios
+ de departamento.
+5. TABLA: alumnos
+Campo: matricula
+ ● Definición de Negocio: Código alfanumérico oficial que identifica al alumno ante la
+ institución. Es el dato que el alumno usa para solicitar préstamos.
+ ● Tipo de Dato: Texto.
+ ● Formato y Longitud: VARCHAR(15). Ejemplo: "202200123".
+ ● Restricciones: Único (No puede haber duplicados), Obligatorio.
+ ● Relaciones: Campo de búsqueda principal para procesos de préstamo.
+ ● Origen y Responsables: Departamento de Control Escolar. Actualización: Al
+ momento de la inscripción.
+Campo: inscrito
+ ● Definición de Negocio: Indicador lógico que determina si el alumno tiene derecho a
+ solicitar equipo de inventario actualmente.
+ ● Tipo de Dato: Booleano (Lógico).
+ ● Formato y Longitud: BOOLEAN (TRUE/FALSE).
+ ● Restricciones: Valor predeterminado: TRUE.
+ ● Relaciones: Filtro crítico en la lógica de negocio para permitir o denegar préstamos.
+ ● Origen y Responsables: Control Escolar (basado en el pago de cuotas o estatus
+ académico). Actualización: Semestral.
+6. TABLA: edificio
+Campo: cve_edificio
+
+=== PAGE 41 ===
+● Definición de Negocio: ID único para cada construcción física dentro del campus o
+ plantel.
+ ● Tipo de Dato: Numérico (Entero).
+ ● Formato y Longitud: Autoincremental.
+ ● Restricciones: Clave Primaria (PK).
+ ● Relaciones: Es la raíz para ubicar aulas y, por ende, los bienes que están dentro de
+ ellas.
+ ● Origen y Responsables: Departamento de Infraestructura/Mantenimiento.
+ Actualización: Muy baja.
+Campo: abreviatura
+ ● Definición de Negocio: Código corto para identificar el edificio en etiquetas de
+ inventario o reportes rápidos (ej. "ED-A").
+ ● Tipo de Dato: Texto.
+ ● Formato y Longitud: VARCHAR(5).
+ ● Restricciones: Obligatorio.
+ ● Relaciones: Atributo de visualización.
+ ● Origen y Responsables: Planeación institucional. Actualización: Única vez.
+
+=== PAGE 42 ===
+7. TABLA: tipo_aula
+Campo: nombre
+ ● Definición de Negocio: Clasificación del espacio según su uso técnico (ej.
+ "Laboratorio", "Salón Teórico", "Auditorio").
+ ● Tipo de Dato: Texto.
+ ● Formato y Longitud: VARCHAR(45).
+ ● Restricciones: Obligatorio, Único.
+ ● Relaciones: Clasifica los registros de la tabla aula.
+ ● Origen y Responsables: Coordinación de Espacios Físicos. Frecuencia: Casi nunca
+ cambia.
+8. TABLA: aula
+Campo: cve_aula
+ ● Definición de Negocio: Identificador único de cada salón o cubículo. Es la ubicación
+ final "hoja" donde se resguardan los bienes.
+ ● Tipo de Dato: Numérico (Entero).
+ ● Formato y Longitud: Autoincremental.
+ ● Restricciones: Clave Primaria (PK).
+ ● Relaciones: Clave foránea en la tabla bienes para saber dónde está cada equipo.
+ ● Origen y Responsables: Inventario Físico. Actualización: Al crear nuevos espacios.
+Campo: capacidad
+ ● Definición de Negocio: Número máximo de personas o estaciones de trabajo
+ permitidas en el aula. Sirve para planear auditorías.
+ ● Tipo de Dato: Numérico (Pequeño).
+ ● Formato y Longitud: SMALLINT (0 a 255).
+ ● Restricciones: Valor positivo.
+
+=== PAGE 43 ===
+● Relaciones: Atributo descriptivo de planeación.
+ ● Origen y Responsables: Protección Civil / Mantenimiento. Actualización: Por
+ remodelaciones.
+9. TABLA: tipos_bien
+Es el nivel más alto de la clasificación. Separa los grandes grupos de activos.
+Nombre del Campo: cve_tipo
+ ● Definición de Negocio: Identificador único para el tipo de bien (ej. Material de
+ Cómputo vs. Mobiliario).
+ ● Tipo de Dato: Numérico (Entero).
+ ● Formato y Longitud: Autoincremental.
+ ● Restricciones: Clave Primaria (PK), Obligatorio.
+ ● Relaciones: Es la base para clasificar las familias_articulos.
+ ● Origen y Responsables: Catálogo de contabilidad/patrimonio. Frecuencia: Casi nula.
+Nombre del Campo: clave
+ ● Definición de Negocio: Código corto de dos dígitos para codificación rápida de
+ inventarios (ej. "MC").
+ ● Tipo de Dato: Texto.
+ ● Formato y Longitud: VARCHAR(2).
+ ● Restricciones: Único, Obligatorio.
+ ● Relaciones: Atributo de identificación técnica.
+ ● Origen y Responsables: Normativa interna. Actualización: Muy baja.
+10. TABLA: familias_articulos
+Subdivisión de los tipos de bien para una organización más granular.
+Nombre del Campo: cve_familia
+ ● Definición de Negocio: ID único para la agrupación de artículos similares (ej. dentro
+ de "Cómputo", la familia "Laptops").
+
+=== PAGE 44 ===
+● Tipo de Dato: Numérico (Entero).
+ ● Formato y Longitud: Autoincremental.
+ ● Restricciones: Clave Primaria (PK).
+ ● Relaciones: Conecta con tipos_bien y es el padre de articulos.
+ ● Origen y Responsables: Almacén / Inventarios. Actualización: Ocasional.
+Nombre del Campo: cve_tipo
+ ● Definición de Negocio: Indica a qué gran categoría pertenece esta familia.
+ ● Tipo de Dato: Numérico (Entero).
+ ● Formato y Longitud: Entero.
+ ● Restricciones: Clave Foránea (FK), Obligatorio.
+ ● Relaciones: Referencia a tipos_bien(cve_tipo).
+ ● Origen y Responsables: Definido al crear la familia. Actualización: Única vez.
+11. TABLA: articulos
+ ● Define el objeto genérico antes de llegar a la marca o modelo.
+ ● Nombre del Campo: nombre
+ ● Definición de Negocio: Nombre común del artículo (ej. "Laptop", "Silla Ergonómica").
+ ● Tipo de Dato: Texto.
+ ● Formato y Longitud: VARCHAR(100).
+ ● Restricciones: Obligatorio.
+ ● Relaciones: Atributo descriptivo central.
+ ● Origen y Responsables: Catálogo de compras. Frecuencia: Media (según nuevas
+ necesidades).
+Nombre del Campo: cve_familia
+ ● Definición de Negocio: Vincula el artículo con su familia correspondiente.
+
+=== PAGE 45 ===
+● Tipo de Dato: Numérico (Entero).
+ ● Formato y Longitud: Entero.
+ ● Restricciones: Clave Foránea (FK), Obligatorio.
+ ● Relaciones: Referencia a familias_articulos(cve_familia).
+ ● Origen y Responsables: Clasificación de almacén.
+12. TABLA: marcas
+ ● Catálogo de fabricantes de los productos.
+ ● Nombre del Campo: nombre_marca
+ ● Definición de Negocio: Nombre comercial del fabricante (ej. "Dell", "HP", "Apple").
+ ● Tipo de Dato: Texto.
+ ● Formato y Longitud: VARCHAR(50).
+ ● Restricciones: Único, Obligatorio. Evita duplicados como "DELL" y "Dell".
+ ● Relaciones: Atributo clave para la tabla modelos.
+ ● Origen y Responsables: Mercado comercial / Compras. Actualización: Al adquirir
+ nuevas marcas.
+
+=== PAGE 46 ===
+13. TABLA: modelos
+Especificación técnica final de un artículo fabricado por una marca.
+Nombre del Campo: nombre_modelo
+ ● Definición de Negocio: Denominación específica del producto dada por el fabricante
+ (ej. "Latitude 3420").
+ ● Tipo de Dato: Texto.
+ ● Formato y Longitud: VARCHAR(100).
+ ● Restricciones: Obligatorio.
+ ● Relaciones: Es el campo que se asocia finalmente al registro individual en bienes.
+ ● Origen y Responsables: Ficha técnica del fabricante. Frecuencia: Media.
+Nombre del Campo: cve_marca
+ ● Definición de Negocio: Identifica quién fabrica este modelo específico.
+ ● Tipo de Dato: Numérico (Entero).
+ ● Formato y Longitud: Entero.
+ ● Restricciones: Clave Foránea (FK), Obligatorio.
+ ● Relaciones: Referencia a marcas(cve_marca).
+ ● Origen y Responsables: Registro de producto.
+14. TABLA: adscripcion
+ ● Define la unidad oficial de cargo o departamento formal al que se le asigna
+ presupuesto o bienes.
+ ● Nombre del Campo y Tabla: clave_adscripcion (Tabla: adscripcion)
+ ● Definición de Negocio: Código contable o administrativo que identifica la oficina
+ responsable del bien.
+ ● Tipo de Dato: Texto.
+ ● Formato y Longitud: VARCHAR(20).
+ ● Restricciones: Único, Obligatorio (NOT NULL).
+
+=== PAGE 47 ===
+● Relaciones: Identificador de búsqueda para reportes presupuestarios.
+ ● Origen y Responsables: Dirección de Administración y Finanzas. Frecuencia: Baja.
+Nombre del Campo y Tabla: estado (Tabla: adscripcion)
+ ● Definición de Negocio: Indica si la adscripción está vigente para recibir nuevos
+ activos.
+ ● Tipo de Dato: Booleano.
+ ● Formato y Longitud: BOOLEAN.
+ ● Restricciones: Valor predeterminado: TRUE.
+ ● Relaciones: Regla de validación para nuevos registros.
+ ● Origen y Responsables: Planeación Institucional. Actualización: Ocasional.
+15. TABLA: adscripcion_persona
+Tabla puente que relaciona a una persona con su centro de trabajo oficial.
+ ● Nombre del Campo y Tabla: cve_persona (Tabla: adscripcion_persona)
+ ● Definición de Negocio: El individuo responsable de los activos en esa unidad
+ específica.
+ ● Tipo de Dato: Numérico (Entero).
+ ● Formato y Longitud: Entero.
+ ● Restricciones: Clave Foránea (FK), Obligatorio.
+ ● Relaciones: Conecta con persona(cve_persona).
+ ● Origen y Responsables: Asignación de Recursos Humanos.
+Nombre del Campo y Tabla: activo (Tabla: adscripcion_persona)
+ ● Definición de Negocio: Determina si el empleado aún pertenece a esa oficina.
+ ● Tipo de Dato: Booleano.
+ ● Formato y Longitud: BOOLEAN.
+
+=== PAGE 48 ===
+● Restricciones: Default TRUE.
+ ● Relaciones: Crucial para deslindar responsabilidades en bajas de personal.
+ ● Origen y Responsables: Auditoría interna / RRHH. Frecuencia: Media.
+16. TABLA: motivo_de_movimiento
+ ● Define el "porqué" de los cambios en el inventario o bitácora.
+ ● Nombre del Campo y Tabla: nombre_motivo (Tabla: motivo_de_movimiento)
+ ● Definición de Negocio: Descripción breve de la razón del cambio (ej. "Baja por robo",
+ "Donación", "Reparación técnica").
+ ● Tipo de Dato: Texto.
+ ● Formato y Longitud: VARCHAR(50).
+ ● Restricciones: Obligatorio.
+ ● Relaciones: Clasifica los registros en la tabla de bitacora_movimientos.
+ ● Origen y Responsables: Gestión de Inventarios. Actualización: Ocasional.
+Nombre del Campo y Tabla: requiere_aprobacion (Tabla: motivo_de_movimiento)
+ ● Definición de Negocio: Flag que indica si el sistema debe esperar una firma digital
+ antes de procesar el movimiento.
+ ● Tipo de Dato: Booleano.
+ ● Formato y Longitud: BOOLEAN.
+ ● Restricciones: Default FALSE.
+ ● Relaciones: Regla de flujo de trabajo (workflow) en la aplicación.
+ ● Origen y Responsables: Dirección General.
+
+=== PAGE 49 ===
+17. TABLA: bienes (La tabla central)
+Contiene el registro físico individual de cada activo propiedad de la institución.
+Nombre del Campo y Tabla: no_serie (Tabla: bienes)
+ ● Definición de Negocio: Código único del fabricante. Es la huella digital del equipo.
+ ● Tipo de Dato: Texto.
+ ● Formato y Longitud: VARCHAR(50).
+ ● Restricciones: Único, Obligatorio para equipo electrónico.
+ ● Relaciones: Dato primario para reportes de robo o garantía.
+ ● Origen y Responsables: Almacenista mediante inspección física. Actualización: Al
+ ingreso.
+Nombre del Campo y Tabla: estado_fisico (Tabla: bienes)
+ ● Definición de Negocio: Evaluación visual de la integridad del bien (ej. "Bueno",
+ "Dañado", "Malo").
+ ● Tipo de Dato: Texto (Lista).
+ ● Formato y Longitud: VARCHAR(20).
+ ● Restricciones: Se actualiza mediante Trigger al registrar daños en la bitácora.
+ ● Relaciones: Atributo descriptivo fundamental para auditorías.
+ ● Origen y Responsables: Personal de Mantenimiento / Auditores. Actualización:
+ Periódica.
+ ● Nombre del Campo y Tabla: cve_aula (Tabla: bienes)
+ ● Definición de Negocio: Ubicación física exacta donde debe encontrarse el bien.
+ ● Tipo de Dato: Numérico (Entero).
+ ● Formato y Longitud: Entero.
+ ● Restricciones: Clave Foránea (FK).
+ ● Relaciones: Conecta con aula(cve_aula). Permite generar el reporte "Qué hay en
+ cada salón".
+
+=== PAGE 50 ===
+● Origen y Responsables: Responsable de Activos Fijos. Actualización: Por cada
+ cambio de ubicación.
+18. TABLA: prestamos
+Gestiona la salida temporal de bienes del inventario para su uso por alumnos o profesores.
+Nombre del Campo y Tabla: cve_prestamo (Tabla: prestamos)
+ ● Definición de Negocio: Número de folio único que identifica la transacción de
+ préstamo.
+ ● Tipo de Dato: Numérico (Entero).
+ ● Formato y Longitud: Autoincremental (Identity).
+ ● Restricciones: Clave Primaria (PK), Obligatorio.
+ ● Relaciones: Es la raíz para el seguimiento de devoluciones.
+ ● Origen y Responsables: Generado por el sistema al confirmar una solicitud.
+ Frecuencia: Muy Alta.
+Nombre del Campo y Tabla: fecha_devolucion_real (Tabla: prestamos)
+ ● Definición de Negocio: Fecha y hora exacta en la que el bien fue entregado
+ físicamente de vuelta al almacén.
+ ● Tipo de Dato: Fecha/Hora (Timestamp).
+ ● Formato y Longitud: TIMESTAMP (DD/MM/AAAA HH:MM).
+ ● Restricciones: Puede ser nulo (NULL) mientras el equipo esté en poder del usuario.
+ ● Relaciones: Al llenarse, activa la lógica para que el bien pase a estar 'disponible'
+ nuevamente.
+ ● Origen y Responsables: Captura automática al momento de la recepción por el
+ Almacenista.
+Nombre del Campo y Tabla: estado_prestamo (Tabla: prestamos)
+ ● Definición de Negocio: Indica la fase actual del proceso (ej. 'pendiente', 'aprobado',
+ 'devuelto').
+ ● Tipo de Dato: Texto (Lista).
+
+=== PAGE 51 ===
+● Formato y Longitud: VARCHAR(20).
+ ● Restricciones: Valor por defecto: 'pendiente'.
+ ● Relaciones: Dispara el Trigger trg_actualizar_estado_prestamo para cambiar el
+ estatus del bien.
+ ● Origen y Responsables: Flujo de aprobación del sistema. Actualización: Dinámica.
+19. TABLA: auditorias
+Encabezado de las revisiones periódicas para verificar la existencia física de los activos.
+Nombre del Campo y Tabla: cve_auditor (Tabla: auditorias)
+ ● Definición de Negocio: La persona responsable de validar que el inventario sea real
+ y coincida con el sistema.
+ ● Tipo de Dato: Numérico (Entero).
+ ● Formato y Longitud: Entero.
+ ● Restricciones: Clave Foránea (FK), Obligatorio.
+ ● Relaciones: Conecta con persona(cve_persona).
+ ● Origen y Responsables: Designación por la Dirección o Contraloría. Frecuencia:
+ Semestral o Anual.
+Nombre del Campo y Tabla: observaciones_generales (Tabla: auditorias)
+ ● Definición de Negocio: Resumen ejecutivo de los hallazgos encontrados durante la
+ jornada de revisión.
+ ● Tipo de Dato: Texto Largo.
+ ● Formato y Longitud: TEXT.
+ ● Restricciones: Opcional.
+ ● Relaciones: Atributo descriptivo del reporte final.
+ ● Origen y Responsables: Redactado por el Auditor al finalizar el proceso.
+
+=== PAGE 52 ===
+20. TABLA: auditoria_detalle
+El desglose fila por fila de cada bien revisado durante una auditoría.
+Nombre del Campo y Tabla: encontrado (Tabla: auditoria_detalle)
+ ● Definición de Negocio: Resultado de la inspección; confirma si el objeto estaba en su
+ lugar asignado.
+ ● Tipo de Dato: Booleano.
+ ● Formato y Longitud: BOOLEAN (TRUE/FALSE).
+ ● Restricciones: Obligatorio.
+ ● Relaciones: Identifica faltantes en el inventario.
+ ● Origen y Responsables: Captura en tiempo real por el Auditor (vía app móvil o lista
+ de cotejo). Frecuencia: Por cada bien auditado.
+Nombre del Campo y Tabla: estado_encontrado (Tabla: auditoria_detalle)
+ ● Definición de Negocio: Condición física detectada al momento de la revisión (puede
+ diferir de lo que dice el sistema).
+ ● Tipo de Dato: Texto.
+ ● Formato y Longitud: VARCHAR(50).
+ ● Restricciones: Obligatorio si el bien fue encontrado.
+ ● Relaciones: Insumo para actualizar la tabla bienes si se detectan daños.
+ ● Origen y Responsables: Observación directa del Auditor.
+21. TABLA: bitacora_movimientos
+El historial clínico de cada activo. Registra cualquier cambio manual o automático.
+Nombre del Campo y Tabla: cve_motivo (Tabla: bitacora_movimientos)
+ ● Definición de Negocio: Clasificación de la acción realizada (ej. 'Mantenimiento
+ preventivo', 'Cambio de aula', 'Reporte de daño').
+ ● Tipo de Dato: Numérico (Entero).
+ ● Formato y Longitud: Entero.
+
+=== PAGE 53 ===
+● Restricciones: Clave Foránea (FK), Obligatorio.
+ ● Relaciones: Conecta con motivo_de_movimiento(cve_motivo).
+ ● Origen y Responsables: Seleccionado por el usuario o asignado por el Trigger de
+ estado físico.
+Nombre del Campo y Tabla: cve_persona_accion (Tabla: bitacora_movimientos)
+ ● Definición de Negocio: Registro de quién realizó el movimiento para fines de
+ transparencia (quién cambió el dato).
+ ● Tipo de Dato: Numérico (Entero).
+ ● Formato y Longitud: Entero.
+ ● Restricciones: Clave Foránea (FK).
+ ● Relaciones: Conecta con persona(cve_persona).
+ ● Origen y Responsables: Usuario logueado en la sesión del sistema. Frecuencia:
+ Cada vez que se edita un bien.
+ ● Consultas.
+ ○ Enunciados de Consultas para la base de datos y SQL de la
+ solución de las consultas.
+ -- ================================================================
+ CONSULTA DE VERIFICACIÓN
+ -- ================================================================
+ SELECT b.nombre, b.no_serie, m.nombre_modelo, a.nombre as aula
+ FROM bienes b
+ JOIN modelos m ON b.cve_modelo = m.cve_modelo
+ JOIN aula a ON b.cve_aula = a.cve_aula;
+ alter table aula
+ add column cve_profesor int references profesor(cve_profesor);
+ select * from aula
+ where cve_profesor = :id_profesor_del_token;
+ select
+ a.nombre as nombre_aula,
+ e.nombre as edificio,
+ p.nombre || ' ' || p.apellido_paterno as encargado,
+ b.nombre as articulo,
+ b.no_serie,
+ b.estado_fisico
+ from aula a
+
+=== PAGE 54 ===
+join edificio e on a.cve_edificio = e.cve_edificio
+ join profesor prof on a.cve_profesor = prof.cve_profesor
+ join persona p on prof.cve_persona = p.cve_persona
+ left join bienes b on a.cve_aula = b.cve_aula
+ where a.cve_profesor = 1;
+ -- para ver qué id tiene tu profesor
+ select cve_profesor, cve_persona from profesor;
+ -- para ver qué id tiene tu aula
+ select cve_aula, nombre, cve_profesor from aula;
+ update aula
+ set cve_profesor = 1
+ where cve_aula = 1;
+ select cve_aula, nombre, cve_profesor
+ from aula
+ where cve_aula = 1;
+ update aula
+ set cve_profesor = 1
+ where cve_aula = 1
+ returning *;

@@ -1,0 +1,16 @@
+meta {
+  name: Bienes por Aula
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/administrador/inventario/por-aula
+  body: none
+  auth: inherit
+}
+
+query {
+  ~cve_aula: 
+}
+

@@ -1,0 +1,9 @@
+{
+  "name": "Modulo Inventario Backend",
+  "version": "1",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

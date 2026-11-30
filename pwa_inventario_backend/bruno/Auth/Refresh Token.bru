@@ -1,0 +1,17 @@
+meta {
+  name: Refresh Token
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/refresh-token
+  body: json
+  auth: inherit
+}
+
+body: json {
+{
+  "refresh_token": "{{refreshToken}}"
+}
+}

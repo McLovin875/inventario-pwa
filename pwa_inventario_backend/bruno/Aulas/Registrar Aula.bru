@@ -1,0 +1,19 @@
+meta {
+  name: Registrar Aula
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/administrador/aulas
+  body: json
+  auth: inherit
+}
+
+body: json {
+{
+  "nombre": "Aula 101",
+  "cve_edificio": 1,
+  "cve_tipo_aula": 1
+}
+}

@@ -1,0 +1,17 @@
+meta {
+  name: Ver Imagen
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/barcodes/imagen?cve_tipo=1&cve_familia=1&cve_articulo=1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  cve_tipo: 1
+  cve_familia: 1
+  cve_articulo: 1
+}

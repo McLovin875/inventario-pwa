@@ -1,0 +1,14 @@
+meta {
+  name: Pull incremental
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/sync/pull?since={{serverTime}}&entidades=bienes,aulas,catalogos&limit=200
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

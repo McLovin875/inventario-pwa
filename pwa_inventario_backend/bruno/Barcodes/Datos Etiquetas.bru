@@ -1,0 +1,15 @@
+meta {
+  name: Datos Etiquetas
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v1/barcodes/etiquetas/datos?limit=12
+  body: none
+  auth: inherit
+}
+
+params:query {
+  limit: 12
+}

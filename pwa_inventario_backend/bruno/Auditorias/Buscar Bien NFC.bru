@@ -1,0 +1,11 @@
+meta {
+  name: Buscar Bien NFC (por ID)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/auditorias/buscar-nfc/:id_bien
+  body: none
+  auth: inherit
+}

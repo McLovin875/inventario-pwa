@@ -1,0 +1,19 @@
+meta {
+  name: Buscar Bienes
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v1/administrador/bienes/buscar
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~encargado: Juan
+  ~ubicacion: Edificio A
+  ~codigo_qr: http://localhost:4200/bien/1
+  ~codigo_barras: MC-EQ-LAP-001
+}
+

@@ -1,0 +1,11 @@
+meta {
+  name: Listar Empleados
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/empleados
+  body: none
+  auth: inherit
+}

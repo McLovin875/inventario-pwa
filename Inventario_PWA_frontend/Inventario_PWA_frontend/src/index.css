@@ -1,0 +1,108 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-marca-50: #eef6ff;
+  --color-marca-500: #2563eb;
+  --color-marca-700: #1d4ed8;
+  --color-marca-900: #0f172a;
+}
+
+:root {
+  --superficie: #ffffff;
+  --trazo: #e2e8f0;
+  --sombra-suave: 0 1px 2px rgb(15 23 42 / 4%), 0 8px 24px rgb(15 23 42 / 5%);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background-image:
+    radial-gradient(60rem 30rem at 100% -10%, rgb(37 99 235 / 6%), transparent 70%),
+    radial-gradient(45rem 25rem at -10% 110%, rgb(13 148 136 / 5%), transparent 70%);
+  background-attachment: fixed;
+}
+
+/* Evita que el zoom automatico de iOS agrande el layout al enfocar inputs. */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+/* Riel lateral: mismo contenido, presencia mas definida. */
+aside.bg-white {
+  background: linear-gradient(180deg, #0f172a 0%, #17243c 100%);
+  border-right-color: #1e293b;
+}
+
+aside.bg-white .text-slate-900 {
+  color: #f8fafc;
+}
+
+aside.bg-white .text-slate-400 {
+  color: #94a3b8;
+}
+
+aside.bg-white .text-slate-500 {
+  color: #cbd5e1;
+}
+
+aside nav a:not(.bg-marca-500) {
+  color: #cbd5e1;
+}
+
+aside nav a:not(.bg-marca-500):hover {
+  background-color: rgb(148 163 184 / 14%);
+  color: #ffffff;
+}
+
+aside nav a .text-slate-400,
+aside nav a:not(.bg-marca-500) .group-hover\:text-marca-700 {
+  color: #94a3b8;
+}
+
+aside .border-t {
+  border-top-color: #1e293b !important;
+}
+
+aside button.text-slate-600 {
+  color: #cbd5e1;
+}
+
+/* Superficies y titulos con jerarquia, sin estridencias. */
+h1 {
+  letter-spacing: -0.02em;
+  font-weight: 650;
+}
+
+.rounded-2xl.border.border-slate-200.bg-white {
+  background-color: var(--superficie);
+  border-color: var(--trazo);
+  box-shadow: var(--sombra-suave);
+}
+
+.rounded-xl.border.border-slate-200.bg-white {
+  border-color: var(--trazo);
+}
+
+table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+table thead th {
+  letter-spacing: 0.06em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,3179 @@
+{
+    "info": {
+        "name": "Modulo Inventario Backend - Completo (Actualizado)",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Auth",
+            "item": [
+                {
+                    "name": "POST /api/v1/login",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var data = pm.response.json();",
+                                    "if (data && data.data && data.data.token) {",
+                                    "    pm.collectionVariables.set(\"token\", data.data.token);",
+                                    "    console.log(\"Token guardado en variables de colección\");",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"usuario\": \"admin\",\n  \"password\": \"password\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/login",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "login"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v1/refresh-token",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"refresh_token\": \"{{refreshToken}}\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/refresh-token",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "refresh-token"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Empleados",
+            "item": [
+                {
+                    "name": "GET /api/v1/empleados",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/empleados",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "empleados"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/empleados/1",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/empleados/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "empleados",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v1/empleados",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"nombre\": \"Nuevo Empleado\",\n  \"apellidos\": \"Apellidos\",\n  \"email\": \"empleado@ejemplo.com\",\n  \"rol_id\": 1\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/empleados",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "empleados"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "PUT /api/v1/empleados/1",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"nombre\": \"Empleado Actualizado\",\n  \"activo\": true\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/empleados/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "empleados",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "DELETE /api/v1/empleados/1",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/empleados/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "empleados",
+                                "1"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Barcodes",
+            "item": [
+                {
+                    "name": "POST /api/v1/barcodes/generar",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"cve_tipo\": 1,\n  \"cve_familia\": 1,\n  \"cve_articulo\": 1,\n  \"folio\": 1\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/barcodes/generar",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "barcodes",
+                                "generar"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/barcodes/imagen",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/barcodes/imagen",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "barcodes",
+                                "imagen"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/barcodes/etiquetas/datos/1",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/barcodes/etiquetas/datos/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "barcodes",
+                                "etiquetas",
+                                "datos",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/barcodes/etiquetas/qr/datos/1",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/barcodes/etiquetas/qr/datos/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "barcodes",
+                                "etiquetas",
+                                "qr",
+                                "datos",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/barcodes/buscar/{codigo}",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/barcodes/buscar/{{barcode}}",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "barcodes",
+                                "buscar",
+                                "{{barcode}}"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v1/barcodes/generar/aula/1",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/barcodes/generar/aula/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "barcodes",
+                                "generar",
+                                "aula",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/barcodes/etiquetas/datos/aula/1",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/barcodes/etiquetas/datos/aula/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "barcodes",
+                                "etiquetas",
+                                "datos",
+                                "aula",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/barcodes/etiquetas/qr/datos/aula/1",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/barcodes/etiquetas/qr/datos/aula/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "barcodes",
+                                "etiquetas",
+                                "qr",
+                                "datos",
+                                "aula",
+                                "1"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Administrador e Inventario",
+            "item": [
+                {
+                    "name": "GET /api/v1/administrador/inventario",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/administrador/inventario",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "administrador",
+                                "inventario"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/administrador/inventario/detalle/1",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/administrador/inventario/detalle/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "administrador",
+                                "inventario",
+                                "detalle",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v1/administrador/inventario",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"nombre\": \"Locker Metalico\",\n  \"codigo_barras\": \"750123456789\",\n  \"descripcion\": \"Locker de 1.80m, beige\",\n  \"nombre_marca\": \"Genérica\",\n  \"nombre_modelo\": \"L-180\",\n  \"descripcion_modelo\": \"Locker estándar\",\n  \"cve_aula\": 1,\n  \"estado_fisico\": \"bueno\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/administrador/inventario",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "administrador",
+                                "inventario"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v1/administrador/aulas",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"nombre\": \"Aula A-105\",\n  \"cve_edificio\": 1,\n  \"cve_tipo_aula\": 1,\n  \"cve_profesor\": 1,\n  \"capacidad\": 30\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/administrador/aulas",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "administrador",
+                                "aulas"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/administrador/estadisticas/estado-fisico",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/administrador/estadisticas/estado-fisico",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "administrador",
+                                "estadisticas",
+                                "estado-fisico"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/administrador/inventario/por-aula",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/administrador/inventario/por-aula",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "administrador",
+                                "inventario",
+                                "por-aula"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/administrador/auditorias",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/administrador/auditorias",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "administrador",
+                                "auditorias"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/administrador/bienes",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/administrador/bienes",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "administrador",
+                                "bienes"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/administrador/bienes/buscar",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/administrador/bienes/buscar?encargado=Juan",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "administrador",
+                                "bienes",
+                                "buscar"
+                            ],
+                            "query": [
+                                {
+                                    "key": "encargado",
+                                    "value": "Juan",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "ubicacion",
+                                    "value": "Edificio A",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "codigo_qr",
+                                    "value": "http://localhost:4200/bien/1",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "codigo_barras",
+                                    "value": "MC-EQ-LAP-001",
+                                    "disabled": true
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Auditorias",
+            "item": [
+                {
+                    "name": "GET /api/v1/auditorias/buscar-nfc/{id_bien}",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/auditorias/buscar-nfc/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "auditorias",
+                                "buscar-nfc",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/auditorias/buscar-qr",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/auditorias/buscar-qr?qr=1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "auditorias",
+                                "buscar-qr"
+                            ],
+                            "query": [
+                                {
+                                    "key": "qr",
+                                    "value": "1"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v1/auditorias/registrar",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"cve_auditor\": 1,\n  \"observaciones_generales\": \"Auditoría de rutina\",\n  \"detalles\": [\n    {\n      \"cve_bien\": 1,\n      \"encontrado\": 1,\n      \"estado_encontrado\": \"bueno\"\n    }\n  ]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/auditorias/registrar",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "auditorias",
+                                "registrar"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Préstamos",
+            "item": [
+                {
+                    "name": "POST /api/v1/prestamos/solicitar",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"cve_bien\": 1,\n  \"cve_persona_solicita\": 3,\n  \"fecha_devolucion_pactada\": \"2024-05-30 14:00:00\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/prestamos/solicitar",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "prestamos",
+                                "solicitar"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/prestamos",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/prestamos",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "prestamos"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/prestamos/pendientes",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/prestamos/pendientes",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "prestamos",
+                                "pendientes"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/prestamos/pendientes/encargado/1",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/prestamos/pendientes/encargado/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "prestamos",
+                                "pendientes",
+                                "encargado",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/prestamos/pendientes/persona/3",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/prestamos/pendientes/persona/3",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "prestamos",
+                                "pendientes",
+                                "persona",
+                                "3"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "PUT /api/v1/prestamos/aceptar/1",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/prestamos/aceptar/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "prestamos",
+                                "aceptar",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "PUT /api/v1/prestamos/rechazar/1",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/prestamos/rechazar/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "prestamos",
+                                "rechazar",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "PUT /api/v1/prestamos/devolver/1",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/prestamos/devolver/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "prestamos",
+                                "devolver",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/prestamos/no-devueltos",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/prestamos/no-devueltos",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "prestamos",
+                                "no-devueltos"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v1/prestamos/procesar",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"aprobado\": true,\n  \"cve_bien\": 1,\n  \"cve_persona_solicita\": 3,\n  \"fecha_devolucion_pactada\": \"2024-05-30 14:00:00\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/prestamos/procesar",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "prestamos",
+                                "procesar"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "PUT /api/v1/prestamos/aceptar-devolucion/1",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/prestamos/aceptar-devolucion/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "prestamos",
+                                "aceptar-devolucion",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "PUT /api/v1/prestamos/rechazar-devolucion/1",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/prestamos/rechazar-devolucion/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "prestamos",
+                                "rechazar-devolucion",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/prestamos/devoluciones-pendientes",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/prestamos/devoluciones-pendientes",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "prestamos",
+                                "devoluciones-pendientes"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/prestamos/devoluciones-pendientes/encargado/1",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/prestamos/devoluciones-pendientes/encargado/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "prestamos",
+                                "devoluciones-pendientes",
+                                "encargado",
+                                "1"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Papelera",
+            "item": [
+                {
+                    "name": "GET /api/v1/papelera/bienes",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/papelera/bienes",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "papelera",
+                                "bienes"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "PUT /api/v1/papelera/desactivar/1",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/papelera/desactivar/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "papelera",
+                                "desactivar",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "PUT /api/v1/papelera/restaurar/1",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/papelera/restaurar/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "papelera",
+                                "restaurar",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "DELETE /api/v1/papelera/eliminar/1",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/papelera/eliminar/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "papelera",
+                                "eliminar",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/papelera/bienes/persona/1",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/papelera/bienes/persona/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "papelera",
+                                "bienes",
+                                "persona",
+                                "1"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Reportes",
+            "item": [
+                {
+                    "name": "GET /api/v1/reportes/resguardo-individual/1",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/reportes/resguardo-individual/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "reportes",
+                                "resguardo-individual",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/reportes/encabezado/1 (SIIA, Resguardo, Adscripción)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/reportes/encabezado/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "reportes",
+                                "encabezado",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/reportes/encabezado-direccion/1 (Area y Abreviatura)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/reportes/encabezado-direccion/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "reportes",
+                                "encabezado-direccion",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/reportes/movimiento-interno/1",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/reportes/movimiento-interno/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "reportes",
+                                "movimiento-interno",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/reportes/prestamos/no-devueltos",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/reportes/prestamos/no-devueltos",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "reportes",
+                                "prestamos",
+                                "no-devueltos"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/reportes/inventario/bajas",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/reportes/inventario/bajas",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "reportes",
+                                "inventario",
+                                "bajas"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/reportes/inventario/mantenimiento",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/reportes/inventario/mantenimiento",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "reportes",
+                                "inventario",
+                                "mantenimiento"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/reportes/trazabilidad/1",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/reportes/trazabilidad/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "reportes",
+                                "trazabilidad",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/reportes/estadisticas/valor-por-aula",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/reportes/estadisticas/valor-por-aula",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "reportes",
+                                "estadisticas",
+                                "valor-por-aula"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/reportes/estadisticas/estado-fisico",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/reportes/estadisticas/estado-fisico",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "reportes",
+                                "estadisticas",
+                                "estado-fisico"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/reportes/estadisticas/estado-prestamo",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/reportes/estadisticas/estado-prestamo",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "reportes",
+                                "estadisticas",
+                                "estado-prestamo"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Informacion",
+            "item": [
+                {
+                    "name": "GET /api/v1/aulas/edificio/1",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/aulas/edificio/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "aulas",
+                                "edificio",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/aulas",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/aulas",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "aulas"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/informacion/personal/carrera/1",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/informacion/personal/carrera/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "informacion",
+                                "personal",
+                                "carrera",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/informacion/bienes",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/informacion/bienes",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "informacion",
+                                "bienes"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/informacion/bienes/disponibles",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/informacion/bienes/disponibles",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "informacion",
+                                "bienes",
+                                "disponibles"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/informacion/adscripciones",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/informacion/adscripciones",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "informacion",
+                                "adscripciones"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/informacion/claves-siia",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/informacion/claves-siia",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "informacion",
+                                "claves-siia"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/informacion/numeros-resguardo",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/informacion/numeros-resguardo",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "informacion",
+                                "numeros-resguardo"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/informacion/tipos-bien",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/informacion/tipos-bien",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "informacion",
+                                "tipos-bien"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/informacion/familias/tipo/1",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/informacion/familias/tipo/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "informacion",
+                                "familias",
+                                "tipo",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/informacion/articulos/familia/1",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/informacion/articulos/familia/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "informacion",
+                                "articulos",
+                                "familia",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/informacion/edificios",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/informacion/edificios",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "informacion",
+                                "edificios"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/informacion/tipos-aula",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/informacion/tipos-aula",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "informacion",
+                                "tipos-aula"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/informacion/marcas",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/informacion/marcas",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "informacion",
+                                "marcas"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/informacion/modelos",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/informacion/modelos",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "informacion",
+                                "modelos"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/informacion/bien/qr/1",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/informacion/bien/qr/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "informacion",
+                                "bien",
+                                "qr",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/informacion/bien/formato/1",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/informacion/bien/formato/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "informacion",
+                                "bien",
+                                "formato",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/informacion/profesores",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/informacion/profesores",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "informacion",
+                                "profesores"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/informacion/valor-bienes-cargo/@cve_aula",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/informacion/valor-bienes-cargo/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "informacion",
+                                "valor-bienes-cargo",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/informacion/valor-bienes-cargo/@cve_aula",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/informacion/valor-bienes-cargo/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "informacion",
+                                "valor-bienes-cargo",
+                                "1"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Profesor",
+            "item": [
+                {
+                    "name": "GET /api/v1/profesor/contexto",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/profesor/contexto",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "profesor",
+                                "contexto"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/profesor/prestamos",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/profesor/prestamos",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "profesor",
+                                "prestamos"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v1/profesor/prestamos",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"cve_bien\": 1,\n  \"cve_persona_solicita\": 2,\n  \"fecha_devolucion_pactada\": \"2026-12-31\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/profesor/prestamos",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "profesor",
+                                "prestamos"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/profesor/aulas/1",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/profesor/aulas/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "profesor",
+                                "aulas",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/profesor/inventario",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/profesor/inventario",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "profesor",
+                                "inventario"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/profesor/inmobiliaria/1",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/profesor/inmobiliaria/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "profesor",
+                                "inmobiliaria",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/profesor/notificaciones",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/profesor/notificaciones",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "profesor",
+                                "notificaciones"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "PATCH /api/v1/profesor/notificaciones/1/leida",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/profesor/notificaciones/1/leida",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "profesor",
+                                "notificaciones",
+                                "1",
+                                "leida"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/profesor/reportes/bien/1",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/profesor/reportes/bien/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "profesor",
+                                "reportes",
+                                "bien",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/profesor/auditoria",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/profesor/auditoria",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "profesor",
+                                "auditoria"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v1/profesor/auditoria/export",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"fecha_inicio\": \"2026-01-01\",\n  \"fecha_fin\": \"2026-12-31\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/profesor/auditoria/export",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "profesor",
+                                "auditoria",
+                                "export"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v1/profesor/inventario/1",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"nombre\": \"Proyector Nuevo\",\n  \"codigo_barras\": \"PROY-001\",\n  \"descripcion\": \"Proyector EPSON\",\n  \"nombre_marca\": \"Epson\",\n  \"nombre_modelo\": \"X41\",\n  \"descripcion_modelo\": \"Proyector 3300 lúmenes\",\n  \"cve_aula\": 1,\n  \"estado_fisico\": \"bueno\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/profesor/inventario/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "profesor",
+                                "inventario",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/profesor/prestamos/no-devueltos",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/profesor/prestamos/no-devueltos",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "profesor",
+                                "prestamos",
+                                "no-devueltos"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Alumno",
+            "item": [
+                {
+                    "name": "GET /api/v1/alumno/contexto",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/alumno/contexto",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "alumno",
+                                "contexto"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/alumno/prestamos",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/alumno/prestamos",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "alumno",
+                                "prestamos"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v1/alumno/prestamos",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"cve_bien\": 1,\n  \"cve_persona_solicita\": 1,\n  \"fecha_devolucion_pactada\": \"2026-12-31\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/alumno/prestamos",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "alumno",
+                                "prestamos"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Prestamos",
+            "item": [
+                {
+                    "name": "POST /api/v1/prestamos/solicitar",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"cve_bien\": 1,\n  \"cve_persona_solicita\": 2,\n  \"fecha_devolucion_pactada\": \"2026-12-31\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/prestamos/solicitar",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "prestamos",
+                                "solicitar"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v1/prestamos/solicitar-adm",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"cve_bien\": 1,\n  \"cve_persona_solicita\": 2,\n  \"fecha_devolucion_pactada\": \"2026-12-31\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/prestamos/solicitar-adm",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "prestamos",
+                                "solicitar-adm"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/prestamos",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/prestamos",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "prestamos"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/prestamos/no-devueltos",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/prestamos/no-devueltos",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "prestamos",
+                                "no-devueltos"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "PUT /api/v1/prestamos/aceptar/{{id}}",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/prestamos/aceptar/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "prestamos",
+                                "aceptar",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "PUT /api/v1/prestamos/rechazar/{{id}}",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/prestamos/rechazar/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "prestamos",
+                                "rechazar",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "PUT /api/v1/prestamos/devolver/{{id}}",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/prestamos/devolver/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "prestamos",
+                                "devolver",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/prestamos/no-devueltos/{{id_persona}}",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/prestamos/no-devueltos/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "prestamos",
+                                "no-devueltos",
+                                "1"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Información General",
+            "item": [
+                {
+                    "name": "GET /api/v1/informacion/valor-bienes-cargo/@cve_aula",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/informacion/valor-bienes-cargo/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "informacion",
+                                "valor-bienes-cargo",
+                                "1"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Información General",
+            "item": [
+                {
+                    "name": "GET /api/v1/informacion/valor-bienes-cargo/@cve_aula",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/informacion/valor-bienes-cargo/1",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "informacion",
+                                "valor-bienes-cargo",
+                                "1"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Google Drive",
+            "item": [
+                {
+                    "name": "GET /api/v1/bienes/@id/foto",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/bienes/1/foto",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "bienes",
+                                "1",
+                                "foto"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v1/bienes/1/foto",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/bienes/1/foto",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "bienes",
+                                "1",
+                                "foto"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v1/bienes/1/foto",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "foto",
+                                    "type": "file",
+                                    "src": ""
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/bienes/1/foto",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "bienes",
+                                "1",
+                                "foto"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "DELETE /api/v1/bienes/1/foto/{driveId}",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/bienes/1/foto/ID_DEL_ARCHIVO_DRIVE",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "bienes",
+                                "1",
+                                "foto",
+                                "ID_DEL_ARCHIVO_DRIVE"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Inventario por Aulas (RBAC)",
+            "item": [
+                {
+                    "name": "GET Aulas del Profesor",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/profesor/aulas",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "profesor",
+                                "aulas"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET Bienes por Aula (Seguro)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/aulas/1/bienes",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "aulas",
+                                "1",
+                                "bienes"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Inventario Administrador",
+            "item": [
+                {
+                    "name": "GET Aulas del Administrador",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/administrador/aulas",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "administrador",
+                                "aulas"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET Inventario Individual Administrador",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/administrador/inventario-individual",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "administrador",
+                                "inventario-individual"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET Bienes por Aula (Admin - sin restricciones)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/aulas/1/bienes",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "aulas",
+                                "1",
+                                "bienes"
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "token",
+                "value": "{{token}}",
+                "type": "string"
+            }
+        ]
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:8080"
+        },
+        {
+            "key": "token",
+            "value": ""
+        },
+        {
+            "key": "refreshToken",
+            "value": ""
+        }
+    ]
+}

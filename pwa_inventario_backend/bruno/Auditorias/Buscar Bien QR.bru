@@ -1,0 +1,11 @@
+meta {
+  name: Buscar Bien QR
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/auditorias/buscar-qr/:qr
+  body: none
+  auth: inherit
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Solicitar Prestamo
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/v1/administrador/prestamos/solicitar
+  body: json
+  auth: inherit
+}
+
+body: json {
+{
+  "cve_bien": 1,
+  "cve_persona_solicita": 1,
+  "fecha_devolucion_pactada": "2024-12-31 23:59:59"
+}
+}

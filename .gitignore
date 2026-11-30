@@ -1,0 +1,7 @@
+# Copias comprimidas del proyecto (duplican las carpetas fuente)
+*.zip
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini

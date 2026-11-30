@@ -1,0 +1,15 @@
+meta {
+  name: Buscar por Codigo
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/barcodes/buscar/@codigo
+  body: none
+  auth: inherit
+}
+
+params:path {
+  codigo: 750123456789
+}

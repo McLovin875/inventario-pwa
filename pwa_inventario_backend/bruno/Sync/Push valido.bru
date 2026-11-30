@@ -1,0 +1,32 @@
+meta {
+  name: Push valido
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/sync/push
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "device_id": "bruno-device",
+    "operaciones": [
+      {
+        "client_op_id": "bruno-smoke-auditoria",
+        "tipo": "auditoria.registrar",
+        "fecha_cliente": "2026-11-22T20:08:36Z",
+        "payload": {
+          "observaciones_generales": "Prueba Bruno",
+          "detalles": []
+        }
+      }
+    ]
+  }
+}

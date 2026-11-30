@@ -1,0 +1,23 @@
+meta {
+  name: Registrar Bien
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/administrador/inventario
+  body: json
+  auth: inherit
+}
+
+body: json {
+{
+  "nombre": "Laptop Dell Precision",
+  "codigo_barras": "750123456789",
+  "descripcion": "Core i9, 32GB RAM, 1TB SSD",
+  "nfc": "NFC-7890",
+  "codigo_qr": "QR-7890",
+  "no_serie": "SN-7890",
+  "estado_fisico": "bueno"
+}
+}

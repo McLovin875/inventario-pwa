@@ -1,0 +1,37 @@
+meta {
+  name: Push conflicto
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/sync/push
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "device_id": "bruno-device",
+    "operaciones": [
+      {
+        "client_op_id": "bruno-conflicto-version",
+        "tipo": "bien.actualizar",
+        "payload": {
+          "cve_bien": 5,
+          "nombre": "Bien con versión vieja",
+          "cve_aula": 1,
+          "no_serie": "BRUNO",
+          "cve_articulo": 1,
+          "cve_encargado": 1,
+          "costo_unitario": 100,
+          "updated_at_base": "2000-01-01T00:00:00Z"
+        }
+      }
+    ]
+  }
+}

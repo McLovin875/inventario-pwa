@@ -1,0 +1,14 @@
+meta {
+  name: Estado sincronizacion
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/sync/estado
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

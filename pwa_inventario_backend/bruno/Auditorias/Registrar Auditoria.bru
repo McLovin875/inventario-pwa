@@ -1,0 +1,21 @@
+meta {
+  name: Registrar Auditoria
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/v1/administrador/auditorias
+  body: json
+  auth: inherit
+}
+
+body: json {
+{
+  "cve_auditor": 1,
+  "observaciones_generales": "Auditoría de prueba",
+  "detalles": [
+    {"cve_bien": 1, "encontrado": 1, "estado_encontrado": "bueno"}
+  ]
+}
+}

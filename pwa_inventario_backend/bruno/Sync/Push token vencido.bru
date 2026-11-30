@@ -1,0 +1,19 @@
+meta {
+  name: Push token vencido
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/sync/push
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOjEsImV4cCI6MX0.invalido
+}
+
+body:json {
+  {"device_id":"bruno-device","operaciones":[]}
+}

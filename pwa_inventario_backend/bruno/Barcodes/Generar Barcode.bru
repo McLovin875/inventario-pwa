@@ -1,0 +1,20 @@
+meta {
+  name: Generar Barcode
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/barcodes/generar
+  body: json
+  auth: inherit
+}
+
+body: json {
+{
+  "cve_tipo": 1,
+  "cve_familia": 1,
+  "cve_articulo": 1,
+  "clave": 1
+}
+}

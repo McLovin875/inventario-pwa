@@ -1,0 +1,28 @@
+meta {
+  name: Push repetido
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/sync/push
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "device_id": "bruno-device",
+    "operaciones": [
+      {
+        "client_op_id": "bruno-smoke-auditoria",
+        "tipo": "auditoria.registrar",
+        "payload": {"observaciones_generales": "Prueba Bruno", "detalles": []}
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+meta {
+  name: Crear Empleado
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/empleados
+  body: json
+  auth: inherit
+}
+
+body: json {
+{
+  "numero_empleado": "EMP010",
+  "nombre_completo": "Test User",
+  "email": "test@example.com",
+  "area": "Sistemas"
+}
+}
