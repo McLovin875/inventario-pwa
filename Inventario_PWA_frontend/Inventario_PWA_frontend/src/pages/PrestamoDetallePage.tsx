@@ -40,6 +40,13 @@ export function PrestamoDetallePage() {
       api<Paginado<PrestamoResumen>>('/prestamos?vista=solicitados&per_page=100'),
   });
 
+  const { data: recibidos } = useQuery({
+    queryKey: ['prestamos', 'recibidos', 1],
+    queryFn: () =>
+      api<Paginado<PrestamoResumen>>('/prestamos?vista=recibidos&per_page=100'),
+    enabled: rol === 'Profesor',
+  });
+
   const devolver = useMutation({
     mutationFn: () =>
       api<RespuestaSimple<Prestamo>>(`/prestamos/${cvePrestamo}/devolver`, { method: 'POST' }),
@@ -81,6 +88,10 @@ export function PrestamoDetallePage() {
     mutationFn: () => api(`/prestamos/rechazar/${cvePrestamo}`, { method: 'PUT' }),
     onSuccess: recargar,
   });
+  const rechazarDevolucion = useMutation({
+    mutationFn: () => api(`/prestamos/rechazar-devolucion/${cvePrestamo}`, { method: 'PUT' }),
+    onSuccess: recargar,
+  });
   const confirmarRecepcion = useMutation({
     mutationFn: () => api(`/prestamos/${cvePrestamo}/confirmar-recepcion`, { method: 'POST' }),
     onSuccess: recargar,
@@ -97,13 +108,15 @@ export function PrestamoDetallePage() {
   const prestamo = data.data;
   const esSolicitante =
     mios?.data.some((item) => item.cve_prestamo === prestamo.cve_prestamo) ?? false;
-  const esGestor = rol === 'Administrador' || rol === 'Profesor';
+  const esEncargado =
+    recibidos?.data.some((item) => item.cve_prestamo === prestamo.cve_prestamo) ?? false;
+  const esGestor = rol === 'Administrador' || (rol === 'Profesor' && esEncargado);
 
   const puedeDevolver = esSolicitante && prestamo.estado_prestamo === 'aprobado';
   const errorDevolucion = devolver.error ? mensajeDeError(devolver.error) : null;
   const errorAcciones = [
     cancelar.error, editar.error, aprobar.error, rechazar.error,
-    confirmarRecepcion.error, confirmarDevolucion.error,
+    confirmarRecepcion.error, confirmarDevolucion.error, rechazarDevolucion.error,
   ].find(Boolean);
   const mensajeAcciones = errorAcciones ? mensajeDeError(errorAcciones) : null;
 
@@ -280,8 +293,8 @@ export function PrestamoDetallePage() {
           </button>
           <button
             type="button"
-            onClick={() => rechazar.mutate()}
-            disabled={rechazar.isPending}
+            onClick={() => rechazarDevolucion.mutate()}
+            disabled={rechazarDevolucion.isPending}
             className="rounded-lg border border-rose-200 px-4 py-2 text-sm font-medium text-rose-700 hover:bg-rose-50 disabled:opacity-60"
           >
             Rechazar devolución

@@ -22,6 +22,7 @@ export function BienesPage() {
     nombre: '', codigo_barras: '', no_serie: '', cve_aula: '', costo_unitario: '', descripcion: '',
   });
   const rol = useAuthStore((estado) => estado.sesion?.rol);
+  const esProfesor = rol === 'Profesor';
   const queryClient = useQueryClient();
 
   const crear = useMutation({
@@ -52,9 +53,11 @@ export function BienesPage() {
   const pagina = Math.max(1, Number(parametros.get('pagina') ?? 1));
 
   const { data, isPending, isError, error, isFetching } = useQuery({
-    queryKey: ['bienes', pagina],
+    queryKey: ['bienes', esProfesor ? 'profesor' : 'admin', pagina],
     queryFn: () =>
-      api<Paginado<BienResumen>>(`/bienes?per_page=${POR_PAGINA}&page=${pagina}`),
+      esProfesor
+        ? api<Paginado<BienResumen>>('/profesor/inventario')
+        : api<Paginado<BienResumen>>(`/bienes?per_page=${POR_PAGINA}&page=${pagina}`),
     placeholderData: keepPreviousData,
   });
 
@@ -201,27 +204,29 @@ export function BienesPage() {
             ))}
           </ul>
 
-          <div className="flex items-center justify-between gap-2 text-sm">
-            <button
-              type="button"
-              onClick={() => irAPagina(pagina - 1)}
-              disabled={pagina <= 1 || isFetching}
-              className="rounded-lg border border-slate-300 px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-40"
-            >
-              Anterior
-            </button>
-            <span className="text-xs text-slate-500">
-              Pagina {data.meta.current_page} de {data.meta.last_page} ({data.meta.total} bienes)
-            </span>
-            <button
-              type="button"
-              onClick={() => irAPagina(pagina + 1)}
-              disabled={pagina >= data.meta.last_page || isFetching}
-              className="rounded-lg border border-slate-300 px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-40"
-            >
-              Siguiente
-            </button>
-          </div>
+          {!esProfesor && (
+            <div className="flex items-center justify-between gap-2 text-sm">
+              <button
+                type="button"
+                onClick={() => irAPagina(pagina - 1)}
+                disabled={pagina <= 1 || isFetching}
+                className="rounded-lg border border-slate-300 px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-40"
+              >
+                Anterior
+              </button>
+              <span className="text-xs text-slate-500">
+                Pagina {data.meta.current_page} de {data.meta.last_page} ({data.meta.total} bienes)
+              </span>
+              <button
+                type="button"
+                onClick={() => irAPagina(pagina + 1)}
+                disabled={pagina >= data.meta.last_page || isFetching}
+                className="rounded-lg border border-slate-300 px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-40"
+              >
+                Siguiente
+              </button>
+            </div>
+          )}
         </>
       )}
     </div>

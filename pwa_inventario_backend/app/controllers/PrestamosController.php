@@ -20,6 +20,49 @@ class PrestamosController{
         return getPgInventarioConnection();
     }
 
+    /**
+     * Carga el préstamo con los datos necesarios para validar permisos.
+     */
+    private static function prestamoParaGestion(PDO $pdo, int $id): ?array
+    {
+        $stmt = $pdo->prepare("
+            SELECT p.cve_prestamo, p.cve_bien, p.cve_persona_solicita, p.estado_prestamo,
+                   b.cve_encargado,
+                   prof.cve_persona AS cve_persona_encargado
+            FROM prestamos p
+            JOIN bienes b ON p.cve_bien = b.cve_bien
+            LEFT JOIN aula a ON b.cve_aula = a.cve_aula
+            LEFT JOIN profesor prof ON a.cve_profesor = prof.cve_profesor
+            WHERE p.cve_prestamo = :id
+        ");
+        $stmt->execute([':id' => $id]);
+        $fila = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $fila ?: null;
+    }
+
+    private static function esAdminODirector(object $user): bool
+    {
+        return in_array($user->rol ?? '', ['Administrador', 'Director'], true);
+    }
+
+    /**
+     * Encargado directo del bien o profesor asignado al aula del bien.
+     */
+    private static function esEncargadoDelPrestamo(array $prestamo, object $user): bool
+    {
+        $cvePersona = (int) ($user->cve_persona ?? 0);
+        if ($cvePersona < 1) {
+            return false;
+        }
+        return (int) ($prestamo['cve_encargado'] ?? 0) === $cvePersona
+            || (int) ($prestamo['cve_persona_encargado'] ?? 0) === $cvePersona;
+    }
+
+    private static function esSolicitanteDelPrestamo(array $prestamo, object $user): bool
+    {
+        return (int) ($prestamo['cve_persona_solicita'] ?? 0) === (int) ($user->cve_persona ?? 0);
+    }
+
     public static function solicitarPrestamo(): void
     {
         try {
@@ -128,6 +171,17 @@ class PrestamosController{
     {
         try {
             $pdo = self::getDb();
+            $user = Flight::get('user');
+            $prestamoActual = self::prestamoParaGestion($pdo, $id);
+
+            if (!$prestamoActual) {
+                Flight::json(ResponseFormatter::error("No se encontró un préstamo pendiente con ese ID."), 404);
+                return;
+            }
+            if (!self::esAdminODirector($user) && !self::esEncargadoDelPrestamo($prestamoActual, $user)) {
+                Flight::json(ResponseFormatter::forbidden('No puedes aceptar un préstamo de un bien que no tienes a cargo'), 403);
+                return;
+            }
 
             $stmt = $pdo->prepare("
                 UPDATE prestamos
@@ -320,6 +374,18 @@ class PrestamosController{
     {
         try {
             $pdo = self::getDb();
+            $user = Flight::get('user');
+            $prestamoActual = self::prestamoParaGestion($pdo, $id);
+
+            if (!$prestamoActual) {
+                Flight::json(ResponseFormatter::error("No se encontró un préstamo pendiente con ese ID o ya no está en estado pendiente."), 404);
+                return;
+            }
+            if (!self::esAdminODirector($user) && !self::esEncargadoDelPrestamo($prestamoActual, $user)) {
+                Flight::json(ResponseFormatter::forbidden('No puedes rechazar un préstamo de un bien que no tienes a cargo'), 403);
+                return;
+            }
+
             $pdo->beginTransaction();
 
             $stmt = $pdo->prepare("
@@ -360,11 +426,19 @@ class PrestamosController{
     {
         try {
             $pdo = self::getDb();
-            
-            // Obtener rol del usuario
             $user = Flight::get('user');
-            $rol = $user->rol ?? '';
-            $isAdmin = ($rol === 'Administrador' || $rol === 'Director');
+            $prestamoActual = self::prestamoParaGestion($pdo, $id);
+
+            if (!$prestamoActual) {
+                Flight::json(ResponseFormatter::error("No se encontró un préstamo aprobado con ese ID."), 404);
+                return;
+            }
+
+            $isAdmin = self::esAdminODirector($user);
+            if (!$isAdmin && !self::esSolicitanteDelPrestamo($prestamoActual, $user)) {
+                Flight::json(ResponseFormatter::forbidden('No puedes devolver un préstamo de otra persona'), 403);
+                return;
+            }
 
             $nuevoEstado = $isAdmin ? 'devuelto' : 'por_devolver';
             $sqlFecha = $isAdmin ? ", fecha_devolucion_real = CURRENT_TIMESTAMP" : "";
@@ -416,6 +490,17 @@ class PrestamosController{
     {
         try {
             $pdo = self::getDb();
+            $user = Flight::get('user');
+            $prestamoActual = self::prestamoParaGestion($pdo, $id);
+
+            if (!$prestamoActual) {
+                Flight::json(ResponseFormatter::error("No se encontró una devolución pendiente con ese ID."), 404);
+                return;
+            }
+            if (!self::esAdminODirector($user) && !self::esEncargadoDelPrestamo($prestamoActual, $user)) {
+                Flight::json(ResponseFormatter::forbidden('No puedes aceptar una devolución de un bien que no tienes a cargo'), 403);
+                return;
+            }
 
             $stmt = $pdo->prepare("
                 UPDATE prestamos
@@ -456,6 +541,17 @@ class PrestamosController{
     {
         try {
             $pdo = self::getDb();
+            $user = Flight::get('user');
+            $prestamoActual = self::prestamoParaGestion($pdo, $id);
+
+            if (!$prestamoActual) {
+                Flight::json(ResponseFormatter::error("No se encontró una devolución pendiente con ese ID."), 404);
+                return;
+            }
+            if (!self::esAdminODirector($user) && !self::esEncargadoDelPrestamo($prestamoActual, $user)) {
+                Flight::json(ResponseFormatter::forbidden('No puedes rechazar una devolución de un bien que no tienes a cargo'), 403);
+                return;
+            }
 
             $stmt = $pdo->prepare("
                 UPDATE prestamos
@@ -489,12 +585,46 @@ class PrestamosController{
         try {
             $pdo = self::getDb();
 
+            $user = Flight::get('user');
+            $cvePersona = (int)($user->cve_persona ?? 0);
+            $rol = $user->rol ?? '';
+            $vista = strtolower(trim((string)($_GET['vista'] ?? '')));
+
+            if ($cvePersona < 1) {
+                Flight::json(ResponseFormatter::unauthorized('No se pudo identificar al usuario'), 401);
+                return;
+            }
+
+            if ($vista === 'general') {
+                if ($rol !== 'Administrador') {
+                    Flight::json(ResponseFormatter::forbidden('Solo administradores pueden ver todos los préstamos'), 403);
+                    return;
+                }
+                $where = '1=1';
+                $params = [];
+            } elseif ($vista === 'recibidos') {
+                // Préstamos sobre bienes a mi cargo: encargado directo o aulas
+                // cuyo profesor es la persona autenticada.
+                $where = '(b.cve_encargado = :persona_enc OR a.cve_profesor IN (SELECT cve_profesor FROM profesor WHERE cve_persona = :persona_prof))';
+                $params = [':persona_enc' => $cvePersona, ':persona_prof' => $cvePersona];
+            } else {
+                // Vista por defecto: solo las solicitudes propias.
+                $where = 'p.cve_persona_solicita = :persona';
+                $params = [':persona' => $cvePersona];
+            }
+
             $page = max(1, (int)($_GET['page'] ?? 1));
             $limit = min(100, max(1, (int)($_GET['limit'] ?? 50)));
             $offset = ($page - 1) * $limit;
 
-            $stmtCount = $pdo->prepare("SELECT COUNT(*) FROM prestamos p");
-            $stmtCount->execute();
+            $stmtCount = $pdo->prepare("
+                SELECT COUNT(*)
+                FROM prestamos p
+                LEFT JOIN bienes b ON p.cve_bien = b.cve_bien
+                LEFT JOIN aula a ON b.cve_aula = a.cve_aula
+                WHERE $where
+            ");
+            $stmtCount->execute($params);
             $total = (int) $stmtCount->fetchColumn();
 
             $stmt = $pdo->prepare("
@@ -524,10 +654,11 @@ class PrestamosController{
                 LEFT JOIN aula a ON b.cve_aula = a.cve_aula
                 LEFT JOIN edificio e ON a.cve_edificio = e.cve_edificio
                 LEFT JOIN persona enc_p ON b.cve_encargado = enc_p.cve_persona
+                WHERE $where
                 ORDER BY p.fecha_solicitud DESC
                 LIMIT :limit OFFSET :offset
             ");
-            $stmt->execute([':limit' => $limit, ':offset' => $offset]);
+            $stmt->execute(array_merge($params, [':limit' => $limit, ':offset' => $offset]));
             
             $prestamos = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -627,12 +758,14 @@ class PrestamosController{
                     b.foto_url,
                     b.foto_drive_id,
                     b.cve_aula,
+                    b.cve_encargado,
                     pe_sol.nombre || ' ' || pe_sol.apellido_paterno || ' ' || COALESCE(pe_sol.apellido_materno, '') AS solicitante,
                     pe_sol.nombre as persona_nombre,
                     pe_sol.apellido_paterno,
                     pe_sol.apellido_materno,
                     pe_enc.nombre as encargado_nombre,
                     pe_enc.apellido_paterno as encargado_apellido,
+                    prof.cve_persona as cve_persona_encargado,
                     a.nombre AS nombre_aula,
                     a.cve_adscripcion,
                     e.nombre AS nombre_edificio
@@ -650,6 +783,29 @@ class PrestamosController{
 
             if (!$detalle) {
                 Flight::json(ResponseFormatter::error("No se encontró el préstamo con ID: $id", 404), 404);
+                return;
+            }
+
+            $user = Flight::get('user');
+            $cvePersona = (int)($user->cve_persona ?? 0);
+            $rol = $user->rol ?? '';
+
+            if ($cvePersona < 1) {
+                Flight::json(ResponseFormatter::unauthorized('No se pudo identificar al usuario'), 401);
+                return;
+            }
+
+            $esSolicitante = (int)$detalle['cve_persona_solicita'] === $cvePersona;
+            $esEncargado =
+                (int)($detalle['cve_encargado'] ?? 0) === $cvePersona
+                || (int)($detalle['cve_persona_encargado'] ?? 0) === $cvePersona;
+
+            $autorizado = in_array($rol, ['Administrador', 'Director'], true)
+                || $esSolicitante
+                || ($rol === 'Profesor' && $esEncargado);
+
+            if (!$autorizado) {
+                Flight::json(ResponseFormatter::forbidden('No tienes acceso a este préstamo'), 403);
                 return;
             }
 

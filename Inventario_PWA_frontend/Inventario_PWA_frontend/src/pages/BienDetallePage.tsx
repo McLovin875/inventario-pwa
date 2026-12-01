@@ -22,6 +22,7 @@ function Dato({ etiqueta, valor }: { etiqueta: string; valor: string | number | 
 export function BienDetallePage() {
   const { cveBien } = useParams<{ cveBien: string }>();
   const rol = useAuthStore((estado) => estado.sesion?.rol);
+  const esProfesor = rol === 'Profesor';
   const queryClient = useQueryClient();
   const [editando, setEditando] = useState(false);
   const [formulario, setFormulario] = useState({
@@ -31,8 +32,11 @@ export function BienDetallePage() {
   const [errorAccion, setErrorAccion] = useState<string | null>(null);
 
   const { data, isPending, isError, error } = useQuery({
-    queryKey: ['bien', cveBien],
-    queryFn: () => api<RespuestaSimple<Bien>>(`/bienes/${cveBien}`),
+    queryKey: ['bien', esProfesor ? 'profesor' : 'admin', cveBien],
+    queryFn: () =>
+      api<RespuestaSimple<Bien>>(
+        esProfesor ? `/profesor/bien/${cveBien}` : `/bienes/${cveBien}`,
+      ),
     enabled: Boolean(cveBien),
   });
 

@@ -281,7 +281,10 @@ class ProfesorController
                     e.nombre as nombre_edificio,
                     art.cve_articulo,
                     fam.cve_familia,
-                    fam.cve_tipo
+                    fam.cve_tipo,
+                    fam.nombre as nombre_familia,
+                    tb.nombre as nombre_tipo,
+                    CONCAT(pe.nombre, ' ', COALESCE(pe.apellido_paterno, ''), ' ', COALESCE(pe.apellido_materno, '')) as nombre_encargado
                 FROM bienes b
                 LEFT JOIN modelos m ON b.cve_modelo = m.cve_modelo
                 LEFT JOIN marcas mar ON m.cve_marca = mar.cve_marca
@@ -289,6 +292,8 @@ class ProfesorController
                 LEFT JOIN edificio e ON a.cve_edificio = e.cve_edificio
                 LEFT JOIN articulos art ON b.cve_articulo = art.cve_articulo
                 LEFT JOIN familias_articulos fam ON art.cve_familia = fam.cve_familia
+                LEFT JOIN tipos_bien tb ON fam.cve_tipo = tb.cve_tipo
+                LEFT JOIN persona pe ON b.cve_encargado = pe.cve_persona
                 WHERE b.cve_bien = :id
             ");
             $stmt->execute([':id' => $id]);

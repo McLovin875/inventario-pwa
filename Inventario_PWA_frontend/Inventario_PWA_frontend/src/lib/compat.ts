@@ -137,6 +137,26 @@ function paginar(
   };
 }
 
+/** Envuelve una lista sin paginacion del backend en la forma paginada. */
+function paginaUnica(json: unknown, mapear: (fila: Fila) => unknown) {
+  const cuerpo = esObjeto(json) ? json : {};
+  const filas = Array.isArray(cuerpo.data) ? (cuerpo.data as Fila[]) : [];
+
+  return {
+    data: filas.map(mapear),
+    links: { first: null, last: null, prev: null, next: null },
+    meta: {
+      current_page: 1,
+      from: filas.length ? 1 : null,
+      last_page: 1,
+      per_page: filas.length || 1,
+      to: filas.length || null,
+      total: filas.length,
+      path: '',
+    },
+  };
+}
+
 function auditoria(fila: Fila) {
   const detalles = Array.isArray(fila.detalles) ? (fila.detalles as Fila[]).map(detalleAuditoria) : undefined;
   const total = fila.total_detalles ?? (detalles ? detalles.length : undefined);
@@ -316,8 +336,10 @@ export function traducirPeticion(ruta: string, opciones: Opciones): PeticionComp
   }
 
   if (camino === '/prestamos' && metodo === 'GET') {
+    const vista = parametros.get('vista');
+    const filtroVista = vista ? `&vista=${encodeURIComponent(vista)}` : '';
     return {
-      ruta: `/prestamos?limit=${porPagina}&page=${pagina}`,
+      ruta: `/prestamos?limit=${porPagina}&page=${pagina}${filtroVista}`,
       opciones,
       transformar: (json) => paginar(json, prestamoResumen, pagina, porPagina),
     };
@@ -357,6 +379,25 @@ export function traducirPeticion(ruta: string, opciones: Opciones): PeticionComp
       ruta: `/prestamos/detalle/${prestamoPorId[1]}`,
       opciones,
       transformar: (json) => ({ data: prestamo(esObjeto(json) ? (json.data as Fila) : null) }),
+    };
+  }
+
+  // El Profesor solo puede ver los bienes de sus aulas; sus endpoints ya
+  // aplican ese filtro, a diferencia de los de administrador.
+  if (camino === '/profesor/inventario' && metodo === 'GET') {
+    return {
+      ruta: '/profesor/inventario',
+      opciones,
+      transformar: (json) => paginaUnica(json, bienResumen),
+    };
+  }
+
+  const bienProfesor = camino.match(/^\/profesor\/bien\/(\d+)$/);
+  if (bienProfesor) {
+    return {
+      ruta: `/profesor/bien/${bienProfesor[1]}`,
+      opciones,
+      transformar: (json) => ({ data: bien(esObjeto(json) ? (json.data as Fila) : null) }),
     };
   }
 

@@ -388,7 +388,8 @@ class SyncService
 
         $rol = $this->ctx['rol'];
         $esAdmin = in_array($rol, ['Administrador', 'Director'], true);
-        if (!$esAdmin && $rol !== 'Profesor' && (int) $prestamo['cve_persona_solicita'] !== $this->ctx['persona']) {
+        $esSolicitante = (int) $prestamo['cve_persona_solicita'] === (int) $this->ctx['persona'];
+        if (!$esAdmin && !$esSolicitante) {
             throw new SyncConflictException('SIN_PERMISO', 'No puedes devolver un préstamo de otra persona', $prestamo);
         }
 

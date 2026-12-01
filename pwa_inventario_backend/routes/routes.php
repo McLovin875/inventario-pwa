@@ -173,6 +173,12 @@ Flight::route('POST /api/v1/login', function() {
     \app\controllers\LoginController::login();
 });
 
+// Logout: el JWT es stateless, el cliente descarta el token. Se responde 204
+// para cumplir el contrato del frontend (antes daba 404).
+Flight::route('POST /api/v1/logout', function() {
+    Flight::json(null, 204);
+});
+
 // Refresh token
 Flight::route('POST /api/v1/refresh-token', function() {
     \App\controllers\EjemploController::refreshToken();
@@ -306,10 +312,10 @@ Flight::route('GET /api/v1/administrador/aulas', function() {
     \app\controllers\AdministradorController::listarAulas();
 });
 
-// Detalle de un bien por ID
+// Detalle de un bien por ID (Administrador y Director; lectura)
 Flight::route('GET /api/v1/administrador/inventario/detalle/@id', function($id) {
     if (!authMiddleware()) return;
-    if (!requireAdmin()) return;
+    if (!requireAdminOrDirector()) return;
     \app\controllers\AdministradorController::getBienDetalle((int)$id);
 });
 

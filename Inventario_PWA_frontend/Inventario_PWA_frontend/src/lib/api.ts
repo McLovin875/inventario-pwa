@@ -120,6 +120,7 @@ export async function api<T>(ruta: string, opciones: OpcionesApi = {}): Promise<
     body = JSON.stringify(peticion.opciones.body);
   }
 
+  const metodoOriginal = opciones.method ?? 'GET';
   const metodo = peticion.opciones.method ?? 'GET';
 
   let respuesta: Response;
@@ -137,7 +138,7 @@ export async function api<T>(ruta: string, opciones: OpcionesApi = {}): Promise<
       const guardado = await db.cache.get(ruta).catch(() => undefined);
       if (guardado) return guardado.valor as T;
     } else {
-      const operacion = operacionDeRuta(ruta, metodo, opciones.body);
+      const operacion = operacionDeRuta(ruta, metodoOriginal, opciones.body);
       if (operacion) {
         await encolar(operacion.tipo, operacion.payload, ruta).catch(() => undefined);
         throw new ApiError(0, 'Sin conexion. El cambio quedo guardado y se enviara al reconectar.');
