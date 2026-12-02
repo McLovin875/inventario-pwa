@@ -145,6 +145,39 @@ function requireAdmin(): bool
     return true;
 }
 
+/**
+ * Middleware: reportes disponibles para Administrador, Director y Profesor.
+ * El PWA usa la capacidad `verReportes` para esos tres roles.
+ */
+function requireReportesRoles(): bool
+{
+    $user = Flight::get('user');
+    $rol = $user->rol ?? '';
+    if (!in_array($rol, ['Administrador', 'Director', 'Profesor'], true)) {
+        Flight::json(\App\Lib\ResponseFormatter::forbidden('No tienes permisos para consultar reportes'), 403);
+        return false;
+    }
+    return true;
+}
+
+/**
+ * Middleware: Admin/Director pueden consultar cualquier persona; el Profesor
+ * solo su propia persona.
+ */
+function requirePersonaPropiaOAdmin(int $idPersona): bool
+{
+    $user = Flight::get('user');
+    $rol = $user->rol ?? '';
+    if ($rol === 'Administrador' || $rol === 'Director') {
+        return true;
+    }
+    if ((int)($user->cve_persona ?? 0) === $idPersona) {
+        return true;
+    }
+    Flight::json(\App\Lib\ResponseFormatter::forbidden('Solo puedes consultar tu propia información'), 403);
+    return false;
+}
+
 // =============================================================================
 // RUTAS PÚBLICAS
 // =============================================================================
@@ -253,7 +286,7 @@ Flight::route('GET /api/v1/aulas/@id/bienes', function($id) {
 
 // Obtener aulas asignadas al profesor logueado
 Flight::route('GET /api/v1/profesor/aulas', function() {
-    if (!authMiddleware()) return;
+    if (!\App\Lib\ProfesorMiddleware::requireProfesorRole()) return;
     \app\controllers\ProfesorController::listarAulas();
 });
 
@@ -417,6 +450,7 @@ Flight::route('GET /api/v1/prestamos', function() {
 // Listar préstamos aceptados/aprobados (General)
 Flight::route('GET /api/v1/prestamos/aceptados', function() {
     if (!authMiddleware()) return;
+    if (!requireAdminOrDirector()) return;
     \app\controllers\PrestamosController::listarPrestamosAceptados();
 });
 
@@ -429,6 +463,7 @@ Flight::route('GET /api/v1/prestamos/aceptados/persona/@id', function($id) {
 // Listar préstamos no devueltos/vencidos (protegido)
 Flight::route('GET /api/v1/prestamos/no-devueltos', function() {
     if (!authMiddleware()) return;
+    if (!requireAdminOrDirector()) return;
     \app\controllers\PrestamosController::listarPrestamosNoDevueltos();
 });
 
@@ -488,6 +523,7 @@ Flight::route('PUT /api/v1/prestamos/rechazar-devolucion/@id', function($id) {
 // Listar todas las devoluciones pendientes (Administrador)
 Flight::route('GET /api/v1/prestamos/devoluciones-pendientes', function() {
     if (!authMiddleware()) return;
+    if (!requireAdmin()) return;
     \app\controllers\PrestamosController::listarTodasLasDevolucionesPendientes();
 });
 
@@ -500,6 +536,7 @@ Flight::route('GET /api/v1/prestamos/devoluciones-pendientes/encargado/@id_profe
 // Listar TODOS los préstamos pendientes (Administrador)
 Flight::route('GET /api/v1/prestamos/pendientes', function() {
     if (!authMiddleware()) return;
+    if (!requireAdmin()) return;
     \app\controllers\PrestamosController::listarTodosLosPrestamosPendientes();
 });
 
@@ -569,24 +606,28 @@ Flight::route('POST /api/v1/auditorias/@id/detalles', function($id) {
 // Listar bienes inactivos
 Flight::route('GET /api/v1/papelera/bienes', function() {
     if (!authMiddleware()) return;
+    if (!requireAdminOrDirector()) return;
     \app\controllers\PapeleraController::listarBienesInactivos();
 });
 
 // Detalle de bien inactivo (Papelera)
 Flight::route('GET /api/v1/papelera/bienes/@id', function($id) {
     if (!authMiddleware()) return;
+    if (!requireAdminOrDirector()) return;
     \app\controllers\PapeleraController::getBienDetalle((int)$id);
 });
 
 // Desactivar bien (mover a papelera)
 Flight::route('PUT /api/v1/papelera/desactivar/@id', function($id) {
     if (!authMiddleware()) return;
+    if (!requireAdmin()) return;
     \app\controllers\PapeleraController::desactivarBien((int)$id);
 });
 
 // Restaurar bien (sacar de papelera)
 Flight::route('PUT /api/v1/papelera/restaurar/@id', function($id) {
     if (!authMiddleware()) return;
+    if (!requireAdmin()) return;
     \app\controllers\PapeleraController::restaurarBien((int)$id);
 });
 
@@ -600,6 +641,7 @@ Flight::route('DELETE /api/v1/papelera/eliminar/@id', function($id) {
 // Listar bienes inactivos por persona (resguardatario)
 Flight::route('GET /api/v1/papelera/bienes/persona/@cve_persona', function($cve_persona) {
     if (!authMiddleware()) return;
+    if (!requirePersonaPropiaOAdmin((int)$cve_persona)) return;
     \app\controllers\PapeleraController::listarBienesInactivosPorPersona((int)$cve_persona);
 });
 
@@ -607,6 +649,8 @@ Flight::route('GET /api/v1/papelera/bienes/persona/@cve_persona', function($cve_
 // Soporta filtro opcional por aula: /api/v1/reportes/resguardo-individual/@id_persona?id_aula=123
 Flight::route('GET /api/v1/reportes/resguardo-individual/@id_persona', function($id_persona) {
     if (!authMiddleware()) return;
+    if (!requireReportesRoles()) return;
+    if (!requirePersonaPropiaOAdmin((int)$id_persona)) return;
     $id_aula = Flight::request()->query->getData()['id_aula'] ?? null;
     \app\controllers\ReportesController::getResguardoIndividual((int)$id_persona, $id_aula ? (int)$id_aula : null);
 });
@@ -616,71 +660,79 @@ Flight::route('GET /api/v1/reportes/resguardo-individual/@id_persona', function(
 // Encabezado de reportes (Profesores, Director y Administradores - protegido)
 Flight::route('GET /api/v1/reportes/encabezado/@id_persona', function($id_persona) {
     if (!authMiddleware()) return;
+    if (!requireReportesRoles()) return;
+    if (!requirePersonaPropiaOAdmin((int)$id_persona)) return;
     \app\controllers\ReportesController::getEncabezadoReporte((int)$id_persona);
 });
 
 // Encabezado de dirección (Nombre de carrera y adscripción)
 Flight::route('GET /api/v1/reportes/encabezado-direccion/@id_persona', function($id_persona) {
     if (!authMiddleware()) return;
+    if (!requireReportesRoles()) return;
+    if (!requirePersonaPropiaOAdmin((int)$id_persona)) return;
     \app\controllers\ReportesController::getEncabezadoDireccion((int)$id_persona);
 });
 
 // Tabla de bienes en movimiento interno (Profesores, Director y Administradores - protegido)
 Flight::route('GET /api/v1/reportes/movimiento-interno/@id_prestamo', function($id_prestamo) {
     if (!authMiddleware()) return;
+    if (!requireReportesRoles()) return;
     \app\controllers\ReportesController::getMovimientoInterno((int)$id_prestamo);
 });
 
 // Listar bienes dados de baja (Administrador y Director - protegido)
 Flight::route('GET /api/v1/reportes/prestamos/no-devueltos', function() {
     if (!authMiddleware()) return;
+    if (!requireReportesRoles()) return;
     \app\controllers\ReportesController::listarPrestamosNoDevueltos();
 });
 
 // Listar bienes dados de baja (Administrador y Director - protegido)
 Flight::route('GET /api/v1/reportes/inventario/bajas', function() {
     if (!authMiddleware()) return;
+    if (!requireReportesRoles()) return;
     \app\controllers\ReportesController::listarBienesDadosDeBaja();
 });
 
 // Listar bienes en mantenimiento/reparación (solo administrador - protegido)
 Flight::route('GET /api/v1/reportes/inventario/mantenimiento', function() {
     if (!authMiddleware()) return;
+    if (!requireReportesRoles()) return;
     \app\controllers\ReportesController::listarBienesEnMantenimiento();
 });
 
 // Trazabilidad de un bien específico (solo administrador - protegido)
 Flight::route('GET /api/v1/reportes/trazabilidad/@id_bien', function($id_bien) {
     if (!authMiddleware()) return;
+    if (!requireReportesRoles()) return;
     \app\controllers\ReportesController::getTrazabilidadBien((int)$id_bien);
 });
 
 // Total de valor monetario por aula
 Flight::route('GET /api/v1/reportes/estadisticas/valor-por-aula', function() {
     if (!authMiddleware()) return;
+    if (!requireReportesRoles()) return;
     \app\controllers\ReportesController::getValorMonetarioPorAula();
 });
 
 // Estadísticas de estado físico (Reportes)
 Flight::route('GET /api/v1/reportes/estadisticas/estado-fisico', function() {
     if (!authMiddleware()) return;
+    if (!requireReportesRoles()) return;
     \app\controllers\ReportesController::getConteoPorEstadoFisico();
 });
 
 // Estadísticas de estado de préstamo (Reportes)
 Flight::route('GET /api/v1/reportes/estadisticas/estado-prestamo', function() {
     if (!authMiddleware()) return;
+    if (!requireReportesRoles()) return;
     \app\controllers\ReportesController::getConteoPorEstadoPrestamo();
 });
 
 // Exportación a PDF de los datos ya consultados por la UI
 Flight::route('POST /api/v1/reportes/pdf', function() {
     if (!authMiddleware()) return;
-    $rol = Flight::get('user')->rol ?? '';
-    if (!in_array($rol, ['Administrador', 'Profesor', 'Director'], true)) {
-        Flight::json(\App\Lib\ResponseFormatter::forbidden('No tienes permisos para generar reportes'), 403);
-        return;
-    }
+    if (!requireReportesRoles()) return;
     \app\controllers\ReportesController::generarPdf();
 });
 
@@ -795,43 +847,43 @@ Flight::route('GET /api/v1/profesor/contexto', function() {
 
 // GET /prestamos
 Flight::route('GET /api/v1/profesor/prestamos', function() {
-    if (!authMiddleware()) return;
+    if (!\App\Lib\ProfesorMiddleware::requireProfesorRole()) return;
     \app\controllers\ProfesorController::listarPrestamos();
 });
 
 // GET /aulas
 Flight::route('GET /api/v1/profesor/aulas(/@id)', function($id) {
-    if (!authMiddleware()) return;
+    if (!\App\Lib\ProfesorMiddleware::requireProfesorRole()) return;
     \app\controllers\ProfesorController::listarAulas($id);
 });
 
 // GET /inventario
 Flight::route('GET /api/v1/profesor/inventario', function() {
-    if (!authMiddleware()) return;
+    if (!\App\Lib\ProfesorMiddleware::requireProfesorRole()) return;
     \app\controllers\ProfesorController::listarInventario();
 });
 
 // GET /auditoria
 Flight::route('GET /api/v1/profesor/auditoria', function() {
-    if (!authMiddleware()) return;
+    if (!\App\Lib\ProfesorMiddleware::requireProfesorRole()) return;
     \app\controllers\ProfesorController::listarAuditoria();
 });
 
 // GET /bien/@id — Detalle de un bien específico.
 Flight::route('GET /api/v1/profesor/bien/@id', function($id) {
-    if (!authMiddleware()) return;
+    if (!\App\Lib\ProfesorMiddleware::requireProfesorRole()) return;
     \app\controllers\ProfesorController::getBienDetalle((int)$id);
 });
 
 // POST /inventario
 Flight::route('POST /api/v1/profesor/inventario', function() {
-    if (!authMiddleware()) return;
+    if (!\App\Lib\ProfesorMiddleware::requireProfesorRole()) return;
     \app\controllers\ProfesorController::registrarBien();
 });
 
 // PUT /inventario/@id
 Flight::route('PUT /api/v1/profesor/inventario/@id', function($id) {
-    if (!authMiddleware()) return;
+    if (!\App\Lib\ProfesorMiddleware::requireProfesorRole()) return;
     \app\controllers\ProfesorController::actualizarBien((int)$id);
 });
 
@@ -843,13 +895,13 @@ Flight::route('GET /api/v1/profesor/prestamos/no-devueltos', function() {
 
 // GET /movimientos — Bitácora de movimientos de bienes en aulas del profesor.
 Flight::route('GET /api/v1/profesor/movimientos', function() {
-    if (!authMiddleware()) return;
+    if (!\App\Lib\ProfesorMiddleware::requireProfesorRole()) return;
     \app\controllers\ProfesorController::listarMovimientos();
 });
 
 // GET /reporte-bienes — Reporte completo de bienes en aulas del profesor.
 Flight::route('GET /api/v1/profesor/reporte-bienes', function() {
-    if (!authMiddleware()) return;
+    if (!\App\Lib\ProfesorMiddleware::requireProfesorRole()) return;
     \app\controllers\ProfesorController::listarBienesReporte();
 });
 
@@ -858,17 +910,17 @@ Flight::route('GET /api/v1/profesor/reporte-bienes', function() {
 // =============================================================================
 
 Flight::route('GET /api/v1/profesor/estadisticas/valor-por-aula', function() {
-    if (!authMiddleware()) return;
+    if (!\App\Lib\ProfesorMiddleware::requireProfesorRole()) return;
     \app\controllers\ProfesorController::getValorPorAula();
 });
 
 Flight::route('GET /api/v1/profesor/estadisticas/estado-fisico', function() {
-    if (!authMiddleware()) return;
+    if (!\App\Lib\ProfesorMiddleware::requireProfesorRole()) return;
     \app\controllers\ProfesorController::getEstadoFisico();
 });
 
 Flight::route('GET /api/v1/profesor/estadisticas/estado-prestamo', function() {
-    if (!authMiddleware()) return;
+    if (!\App\Lib\ProfesorMiddleware::requireProfesorRole()) return;
     \app\controllers\ProfesorController::getEstadoPrestamo();
 });
 

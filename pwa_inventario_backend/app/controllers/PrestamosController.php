@@ -603,6 +603,10 @@ class PrestamosController{
                 $where = '1=1';
                 $params = [];
             } elseif ($vista === 'recibidos') {
+                if (!in_array($rol, ['Administrador', 'Director', 'Profesor'], true)) {
+                    Flight::json(ResponseFormatter::forbidden('No tienes permisos para ver préstamos recibidos'), 403);
+                    return;
+                }
                 // Préstamos sobre bienes a mi cargo: encargado directo o aulas
                 // cuyo profesor es la persona autenticada.
                 $where = '(b.cve_encargado = :persona_enc OR a.cve_profesor IN (SELECT cve_profesor FROM profesor WHERE cve_persona = :persona_prof))';
@@ -819,6 +823,12 @@ class PrestamosController{
 
     public static function prestamosNoDevueltosPorPersona(int $id_persona): void
     {
+        $user = Flight::get('user');
+        if (!self::esAdminODirector($user) && (int)($user->cve_persona ?? 0) !== $id_persona) {
+            Flight::json(ResponseFormatter::forbidden('Solo puedes consultar tus propios préstamos'), 403);
+            return;
+        }
+
         try {
             $pdo = self::getDb();
 
@@ -870,6 +880,12 @@ class PrestamosController{
 
     public static function listarPrestamosPendientesPorEncargado(int $id_profesor): void
     {
+        $user = Flight::get('user');
+        if (!self::esAdminODirector($user) && (int)($user->cve_persona ?? 0) !== $id_profesor) {
+            Flight::json(ResponseFormatter::forbidden('Solo puedes consultar préstamos de tus bienes'), 403);
+            return;
+        }
+
         try {
             $pdo = self::getDb();
 
@@ -975,6 +991,12 @@ class PrestamosController{
 
     public static function listarPrestamosPendientesPorPersona(int $id_persona): void
     {
+        $user = Flight::get('user');
+        if (!self::esAdminODirector($user) && (int)($user->cve_persona ?? 0) !== $id_persona) {
+            Flight::json(ResponseFormatter::forbidden('Solo puedes consultar tus propios préstamos'), 403);
+            return;
+        }
+
         try {
             $pdo = self::getDb();
 
@@ -1068,6 +1090,12 @@ class PrestamosController{
 
     public static function listarPrestamosAceptadosPorPersona(int $id_persona): void
     {
+        $user = Flight::get('user');
+        if (!self::esAdminODirector($user) && (int)($user->cve_persona ?? 0) !== $id_persona) {
+            Flight::json(ResponseFormatter::forbidden('Solo puedes consultar tus propios préstamos'), 403);
+            return;
+        }
+
         try {
             $pdo = self::getDb();
             $stmt = $pdo->prepare("
@@ -1109,6 +1137,12 @@ class PrestamosController{
 
     public static function listarDevolucionesPendientesPorEncargado(int $id_profesor): void
     {
+        $user = Flight::get('user');
+        if (!self::esAdminODirector($user) && (int)($user->cve_persona ?? 0) !== $id_profesor) {
+            Flight::json(ResponseFormatter::forbidden('Solo puedes consultar devoluciones de tus bienes'), 403);
+            return;
+        }
+
         try {
             $pdo = self::getDb();
 

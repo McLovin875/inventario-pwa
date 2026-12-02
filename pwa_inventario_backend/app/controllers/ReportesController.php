@@ -23,6 +23,61 @@ class ReportesController
     }
 
     /**
+     * Un Profesor solo puede ver reportes de bienes de sus aulas o a su cargo.
+     * Administrador y Director no se restringen aquí (el rol ya se validó en la ruta).
+     */
+    private static function profesorPuedeVerBien(PDO $pdo, int $idBien): bool
+    {
+        $user = Flight::get('user');
+        if (($user->rol ?? '') !== 'Profesor') {
+            return true;
+        }
+        $cvePersona = (int)($user->cve_persona ?? 0);
+        if ($cvePersona < 1) {
+            return false;
+        }
+        $stmt = $pdo->prepare("
+            SELECT 1
+            FROM bienes b
+            LEFT JOIN aula a ON b.cve_aula = a.cve_aula
+            LEFT JOIN profesor p_aula ON a.cve_profesor = p_aula.cve_profesor
+            WHERE b.cve_bien = :id AND b.activo = true
+              AND (p_aula.cve_persona = :persona OR b.cve_encargado = :persona)
+        ");
+        $stmt->execute([':id' => $idBien, ':persona' => $cvePersona]);
+        return (bool)$stmt->fetchColumn();
+    }
+
+    /**
+     * Un Profesor solo puede ver movimientos de préstamos propios o de bienes
+     * a su cargo. Administrador y Director no se restringen aquí.
+     */
+    private static function profesorPuedeVerPrestamo(PDO $pdo, int $idPrestamo): bool
+    {
+        $user = Flight::get('user');
+        if (($user->rol ?? '') !== 'Profesor') {
+            return true;
+        }
+        $cvePersona = (int)($user->cve_persona ?? 0);
+        if ($cvePersona < 1) {
+            return false;
+        }
+        $stmt = $pdo->prepare("
+            SELECT 1
+            FROM prestamos p
+            JOIN bienes b ON p.cve_bien = b.cve_bien
+            LEFT JOIN aula a ON b.cve_aula = a.cve_aula
+            LEFT JOIN profesor p_aula ON a.cve_profesor = p_aula.cve_profesor
+            WHERE p.cve_prestamo = :id
+              AND (p.cve_persona_solicita = :persona
+                   OR b.cve_encargado = :persona
+                   OR p_aula.cve_persona = :persona)
+        ");
+        $stmt->execute([':id' => $idPrestamo, ':persona' => $cvePersona]);
+        return (bool)$stmt->fetchColumn();
+    }
+
+    /**
      * GET /api/v1/reportes/resguardo-individual/@id_persona
      * Obtiene la lista de bienes asignados a una persona específica
      * Soporta filtro opcional por id_aula
@@ -212,6 +267,11 @@ class ReportesController
     {
 try {
             $pdo = self::getDb();
+
+            if (!self::profesorPuedeVerPrestamo($pdo, $id_prestamo)) {
+                Flight::json(ResponseFormatter::forbidden('No tienes permisos para consultar este movimiento'), 403);
+                return;
+            }
 
             // 1. Obtener datos del encabezado (Responsables y Datos del Movimiento)
             $stmtEncabezado = $pdo->prepare("
@@ -443,6 +503,11 @@ try {
     {
         try {
             $pdo = self::getDb();
+
+            if (!self::profesorPuedeVerBien($pdo, $id_bien)) {
+                Flight::json(ResponseFormatter::forbidden('No tienes permisos para consultar este bien'), 403);
+                return;
+            }
 
             // 1. Obtener información básica del bien para el encabezado
             $stmtBien = $pdo->prepare("

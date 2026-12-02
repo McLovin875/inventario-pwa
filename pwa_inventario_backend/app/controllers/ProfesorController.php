@@ -252,6 +252,12 @@ class ProfesorController
     public static function getBienDetalle(int $id): void
     {
         try {
+            $id_persona = self::resolvePersonaId();
+            if ($id_persona < 1) {
+                Flight::json(ResponseFormatter::unauthorized('Usuario no identificado'), 401);
+                return;
+            }
+
             $pdo = self::getDb();
  
             $stmt = $pdo->prepare("
@@ -289,14 +295,17 @@ class ProfesorController
                 LEFT JOIN modelos m ON b.cve_modelo = m.cve_modelo
                 LEFT JOIN marcas mar ON m.cve_marca = mar.cve_marca
                 LEFT JOIN aula a ON b.cve_aula = a.cve_aula
+                LEFT JOIN profesor p_aula ON a.cve_profesor = p_aula.cve_profesor
                 LEFT JOIN edificio e ON a.cve_edificio = e.cve_edificio
                 LEFT JOIN articulos art ON b.cve_articulo = art.cve_articulo
                 LEFT JOIN familias_articulos fam ON art.cve_familia = fam.cve_familia
                 LEFT JOIN tipos_bien tb ON fam.cve_tipo = tb.cve_tipo
                 LEFT JOIN persona pe ON b.cve_encargado = pe.cve_persona
                 WHERE b.cve_bien = :id
+                  AND b.activo = true
+                  AND (p_aula.cve_persona = :persona OR b.cve_encargado = :persona)
             ");
-            $stmt->execute([':id' => $id]);
+            $stmt->execute([':id' => $id, ':persona' => $id_persona]);
  
             $bien = $stmt->fetch(PDO::FETCH_ASSOC);
  
