@@ -1,16 +1,16 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-marca-50: #eef6ff;
-  --color-marca-500: #2563eb;
-  --color-marca-700: #1d4ed8;
-  --color-marca-900: #0f172a;
+  --color-marca-50: #eef2ff;
+  --color-marca-500: #4f46e5;
+  --color-marca-700: #4338ca;
+  --color-marca-900: #312e81;
 }
 
 :root {
   --superficie: #ffffff;
   --trazo: #e2e8f0;
-  --sombra-suave: 0 1px 2px rgb(15 23 42 / 4%), 0 8px 24px rgb(15 23 42 / 5%);
+  --sombra-suave: 0 1px 2px rgb(30 27 75 / 5%), 0 8px 24px rgb(30 27 75 / 6%);
 }
 
 html,
@@ -23,9 +23,14 @@ body {
   @apply bg-slate-50 text-slate-900 antialiased;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   background-image:
-    radial-gradient(60rem 30rem at 100% -10%, rgb(37 99 235 / 6%), transparent 70%),
-    radial-gradient(45rem 25rem at -10% 110%, rgb(13 148 136 / 5%), transparent 70%);
+    radial-gradient(60rem 30rem at 100% -10%, rgb(79 70 229 / 9%), transparent 70%),
+    radial-gradient(45rem 25rem at -10% 110%, rgb(192 38 211 / 6%), transparent 70%);
   background-attachment: fixed;
+}
+
+::selection {
+  background-color: #c7d2fe;
+  color: #1e1b4b;
 }
 
 /* Evita que el zoom automatico de iOS agrande el layout al enfocar inputs. */
@@ -37,8 +42,8 @@ textarea {
 
 /* Riel lateral: mismo contenido, presencia mas definida. */
 aside.bg-white {
-  background: linear-gradient(180deg, #0f172a 0%, #17243c 100%);
-  border-right-color: #1e293b;
+  background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%);
+  border-right-color: #312e81;
 }
 
 aside.bg-white .text-slate-900 {
@@ -53,12 +58,21 @@ aside.bg-white .text-slate-500 {
   color: #cbd5e1;
 }
 
+/* La tarjeta de usuario usa fondo claro: conserva texto oscuro y contraste. */
+aside.bg-white .bg-slate-50 .text-slate-900 {
+  color: #0f172a;
+}
+
+aside.bg-white .bg-slate-50 .text-slate-500 {
+  color: #64748b;
+}
+
 aside nav a:not(.bg-marca-500) {
   color: #cbd5e1;
 }
 
 aside nav a:not(.bg-marca-500):hover {
-  background-color: rgb(148 163 184 / 14%);
+  background-color: rgb(129 140 248 / 16%);
   color: #ffffff;
 }
 
