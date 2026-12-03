@@ -66,6 +66,17 @@ const ICONO_REPORTES = (
   </svg>
 );
 
+const ICONO_NOTIFICACIONES = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M6 9a6 6 0 1 1 12 0c0 3.2.8 4.8 1.8 6H4.2C5.2 13.8 6 12.2 6 9Z"
+    />
+    <path strokeLinecap="round" d="M10 18.5a2.2 2.2 0 0 0 4 0" />
+  </svg>
+);
+
 const ICONO_MENU = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
     <path strokeLinecap="round" d="M4 7h16M4 12h16M4 17h16" />
@@ -90,6 +101,7 @@ const ENLACES: Enlace[] = [
   },
   { a: '/auditorias', etiqueta: 'Auditorías', capacidad: 'verAuditorias', icono: ICONO_AUDITORIAS },
   { a: '/reportes', etiqueta: 'Reportes', capacidad: 'verReportes', icono: ICONO_REPORTES },
+  { a: '/notificaciones', etiqueta: 'Notificaciones', icono: ICONO_NOTIFICACIONES },
   {
     a: '/administracion',
     etiqueta: 'Administración',
@@ -232,8 +244,29 @@ export function AppLayout() {
       prestamo.estado_prestamo === 'pendiente' || prestamo.estado_prestamo === 'por_devolver',
   ).length;
 
+  const notificaciones = useQuery({
+    queryKey: ['notificaciones', 'no-leidas'],
+    queryFn: () =>
+      api<{ data: Array<{ cve_notificacion: number }> }>(
+        '/notificaciones?no_leidas=1&limit=200',
+      ),
+    staleTime: 30_000,
+  });
+  const cantidadNotificaciones = notificaciones.data?.data.length ?? 0;
+
   const pie = (
     <div className="border-t border-slate-200 p-3">
+      {cantidadNotificaciones > 0 && (
+        <NavLink
+          to="/notificaciones"
+          className="mb-2 flex items-center gap-2 rounded-xl bg-marca-500/10 px-3 py-2 text-xs font-semibold text-marca-700 hover:bg-marca-500/20"
+        >
+          <span className="grid size-5 place-items-center rounded-full bg-marca-500 text-white">
+            {cantidadNotificaciones}
+          </span>
+          Notificaciones
+        </NavLink>
+      )}
       {cantidadAvisos > 0 && (
         <NavLink
           to="/prestamos"

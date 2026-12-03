@@ -29,6 +29,7 @@ export function EscanerPage() {
   const [registrando, setRegistrando] = useState(false);
   const [registrado, setRegistrado] = useState<string | null>(null);
   const [aula, setAula] = useState('');
+  const [codigoManual, setCodigoManual] = useState('');
   const [nfcDisponible, setNfcDisponible] = useState(false);
   const [nfcError, setNfcError] = useState<string | null>(null);
 
@@ -241,6 +242,30 @@ export function EscanerPage() {
           </p>
         )}
         {nfcError && <MensajeError mensaje={nfcError} />}
+
+        <div className="flex flex-wrap items-end gap-2">
+          <label className="min-w-0 flex-1 text-xs font-medium text-slate-600">
+            Código manual (QR o barras)
+            <input
+              type="text"
+              value={codigoManual}
+              onChange={(evento) => setCodigoManual(evento.target.value)}
+              placeholder="Escanea o escribe el código del bien"
+              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            />
+          </label>
+          <button
+            type="button"
+            onClick={() => {
+              const codigo = codigoManual.trim();
+              if (codigo) void alLeerCodigo(codigo);
+            }}
+            disabled={!codigoManual.trim()}
+            className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+          >
+            Buscar
+          </button>
+        </div>
       </div>
 
       {errorLectura && <MensajeError mensaje={errorLectura} />}

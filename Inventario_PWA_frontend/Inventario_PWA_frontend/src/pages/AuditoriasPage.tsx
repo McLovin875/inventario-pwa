@@ -4,20 +4,26 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, mensajeDeError } from '@/lib/api';
 import { Cargando, EstadoVacio, MensajeError } from '@/components/Estados';
 import { useAuditoriaStore } from '@/stores/auditoria';
+import { useAuthStore } from '@/stores/auth';
 import type { Auditoria, Paginado, RespuestaSimple } from '@/types/api';
 
 export function AuditoriasPage() {
   const navegar = useNavigate();
   const queryClient = useQueryClient();
   const iniciar = useAuditoriaStore((estado) => estado.iniciar);
+  const rol = useAuthStore((estado) => estado.sesion?.rol);
 
   const [mostrarFormulario, setMostrarFormulario] = useState(false);
   const [observaciones, setObservaciones] = useState('');
   const [error, setError] = useState<string | null>(null);
 
   const { data, isPending, isError, error: errorListado } = useQuery({
-    queryKey: ['auditorias'],
-    queryFn: () => api<Paginado<Auditoria>>('/auditorias?per_page=50'),
+    queryKey: ['auditorias', rol],
+    queryFn: () =>
+      api<Paginado<Auditoria>>(
+        rol === 'Profesor' ? '/profesor/auditoria?per_page=50' : '/auditorias?per_page=50',
+      ),
+    enabled: Boolean(rol),
   });
 
   const crear = useMutation({

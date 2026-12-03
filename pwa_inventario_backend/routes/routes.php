@@ -1051,6 +1051,103 @@ Flight::route('POST /api/v1/administracion/catalogos', function() {
     \app\controllers\GestionController::crearCatalogo();
 });
 
+// -----------------------------------------------------------------------------
+// PERSONAL, RESPONSABLES, NOTIFICACIONES Y RESPALDOS
+// -----------------------------------------------------------------------------
+
+Flight::route('GET /api/v1/administracion/personal', function() {
+    if (!authMiddleware()) return;
+    if (!requireAdmin()) return;
+    \app\controllers\GestionController::listarPersonal();
+});
+
+Flight::route('POST /api/v1/administracion/personal', function() {
+    if (!authMiddleware()) return;
+    if (!requireAdmin()) return;
+    \app\controllers\GestionController::crearPersonal();
+});
+
+Flight::route('PUT /api/v1/administracion/personal/@id', function($id) {
+    if (!authMiddleware()) return;
+    if (!requireAdmin()) return;
+    \app\controllers\GestionController::actualizarPersonal((int) $id);
+});
+
+Flight::route('POST /api/v1/administracion/personal/@id/carreras', function($id) {
+    if (!authMiddleware()) return;
+    if (!requireAdmin()) return;
+    \app\controllers\GestionController::asignarCarrera((int) $id);
+});
+
+Flight::route('DELETE /api/v1/administracion/personal/@id/carreras/@carrera', function($id, $carrera) {
+    if (!authMiddleware()) return;
+    if (!requireAdmin()) return;
+    \app\controllers\GestionController::quitarCarrera((int) $id, (int) $carrera);
+});
+
+Flight::route('POST /api/v1/administracion/edificios/@id/director', function($id) {
+    if (!authMiddleware()) return;
+    if (!requireAdmin()) return;
+    \app\controllers\GestionController::asignarDirectorEdificio((int) $id);
+});
+
+Flight::route('DELETE /api/v1/administracion/edificios/@id/director', function($id) {
+    if (!authMiddleware()) return;
+    if (!requireAdmin()) return;
+    \app\controllers\GestionController::quitarDirectorEdificio((int) $id);
+});
+
+Flight::route('POST /api/v1/administracion/aulas/@id/responsable', function($id) {
+    if (!authMiddleware()) return;
+    if (!requireAdmin()) return;
+    \app\controllers\GestionController::asignarResponsableAula((int) $id);
+});
+
+Flight::route('DELETE /api/v1/administracion/aulas/@id/responsable', function($id) {
+    if (!authMiddleware()) return;
+    if (!requireAdmin()) return;
+    \app\controllers\GestionController::quitarResponsableAula((int) $id);
+});
+
+Flight::route('GET /api/v1/notificaciones', function() {
+    if (!authMiddleware()) return;
+    \app\controllers\GestionController::listarNotificaciones();
+});
+
+Flight::route('PUT /api/v1/notificaciones/leer-todas', function() {
+    if (!authMiddleware()) return;
+    \app\controllers\GestionController::marcarTodasNotificacionesLeidas();
+});
+
+Flight::route('PUT /api/v1/notificaciones/@id/leer', function($id) {
+    if (!authMiddleware()) return;
+    \app\controllers\GestionController::marcarNotificacionLeida((int) $id);
+});
+
+Flight::route('GET /api/v1/administracion/respaldos', function() {
+    if (!authMiddleware()) return;
+    if (!requireAdmin()) return;
+    \app\controllers\GestionController::listarRespaldos();
+});
+
+Flight::route('POST /api/v1/administracion/respaldos', function() {
+    if (!authMiddleware()) return;
+    if (!requireAdmin()) return;
+    \app\controllers\GestionController::crearRespaldo();
+});
+
+Flight::route('GET /api/v1/administracion/respaldos/@id/descargar', function($id) {
+    if (!authMiddleware()) return;
+    if (!requireAdmin()) return;
+    \app\controllers\GestionController::descargarRespaldo((int) $id);
+});
+
+Flight::route('POST /api/v1/administracion/respaldos/@id/restaurar', function($id) {
+    if (!authMiddleware()) return;
+    if (!requireAdmin()) return;
+    \app\controllers\GestionController::restaurarRespaldo((int) $id);
+});
+
 Flight::route('GET /api/v1/sistema/estado', function() {
     if (!authMiddleware()) return;
     if (!requireAdminOrDirector()) return;

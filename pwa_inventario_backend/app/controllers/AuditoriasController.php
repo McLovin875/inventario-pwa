@@ -29,6 +29,27 @@ class AuditoriasController
         return getPgInventarioConnection();
     }
 
+    /** Admin/Director leen todo; el Profesor solo sus propias auditorías. */
+    private static function autorizarAuditoria(array $auditoria, bool $escritura): bool
+    {
+        $user = Flight::get('user');
+        $rol = (string) ($user->rol ?? '');
+        $permitidos = $escritura
+            ? ['Administrador', 'Profesor']
+            : ['Administrador', 'Director', 'Profesor'];
+
+        if (!in_array($rol, $permitidos, true)) {
+            Flight::json(ResponseFormatter::forbidden('No tienes permisos para esta auditoría'), 403);
+            return false;
+        }
+        if ($rol === 'Profesor' && (int) ($auditoria['cve_auditor'] ?? 0) !== (int) ($user->cve_persona ?? 0)) {
+            Flight::json(ResponseFormatter::forbidden('La auditoría no te pertenece'), 403);
+            return false;
+        }
+
+        return true;
+    }
+
     /**
      * GET /api/v1/auditorias/buscar-nfc
      * 
@@ -320,6 +341,9 @@ class AuditoriasController
                 Flight::json(ResponseFormatter::notFound('Auditoría'), 404);
                 return;
             }
+            if (!self::autorizarAuditoria($auditoria, false)) {
+                return;
+            }
 
             $stmtDetalle = $pdo->prepare("
                 SELECT d.cve_auditoria_det, d.encontrado, d.estado_encontrado, d.observaciones_evidencia,
@@ -360,10 +384,14 @@ class AuditoriasController
 
             $pdo = self::getDb();
 
-            $stmtCheck = $pdo->prepare("SELECT cve_auditoria FROM auditorias WHERE cve_auditoria = :id");
+            $stmtCheck = $pdo->prepare("SELECT cve_auditoria, cve_auditor FROM auditorias WHERE cve_auditoria = :id");
             $stmtCheck->execute([':id' => $cveAuditoria]);
-            if (!$stmtCheck->fetch()) {
+            $auditoria = $stmtCheck->fetch(PDO::FETCH_ASSOC);
+            if (!$auditoria) {
                 Flight::json(ResponseFormatter::notFound('Auditoría'), 404);
+                return;
+            }
+            if (!self::autorizarAuditoria($auditoria, true)) {
                 return;
             }
 

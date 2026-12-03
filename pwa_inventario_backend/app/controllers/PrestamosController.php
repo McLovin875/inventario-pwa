@@ -8,6 +8,7 @@ use Firebase\JWT\JWT;
 use Firebase\JWT\Key;
 use App\Lib\ResponseFormatter;
 use App\Lib\Logger;
+use App\Lib\Notificaciones;
 use App\Lib\NotFoundException;
 use App\Lib\UnauthorizedException;
 use App\Lib\ValidationException;
@@ -154,6 +155,25 @@ class PrestamosController{
             // -----------------------------------------------------------------
             Logger::info("Préstamo solicitado", ['cve_prestamo' => $nuevoCvePrestamo, 'cve_bien' => $data['cve_bien']]);
 
+            $stmtEncargado = $pdo->prepare("
+                SELECT b.cve_encargado, prof.cve_persona AS persona_profesor
+                FROM bienes b
+                LEFT JOIN aula a ON a.cve_aula = b.cve_aula
+                LEFT JOIN profesor prof ON prof.cve_profesor = a.cve_profesor
+                WHERE b.cve_bien = :bien
+            ");
+            $stmtEncargado->execute([':bien' => $data['cve_bien']]);
+            $encargado = $stmtEncargado->fetch(PDO::FETCH_ASSOC) ?: [];
+            $cveEncargado = (int) ($encargado['cve_encargado'] ?? 0) ?: (int) ($encargado['persona_profesor'] ?? 0);
+            Notificaciones::crear(
+                $pdo,
+                $cveEncargado,
+                'Nueva solicitud de préstamo',
+                'El préstamo #' . $nuevoCvePrestamo . ' está pendiente de aprobación.',
+                'prestamo',
+                (int) $nuevoCvePrestamo
+            );
+
             Flight::json(ResponseFormatter::created(['cve_prestamo' => $nuevoCvePrestamo, 'estado' => 'pendiente']), 201);
 
         } catch (\Exception $e) {
@@ -201,6 +221,15 @@ class PrestamosController{
             // Actualizar estado del bien
             $pdo->prepare("UPDATE bienes SET estado_prestamo = 'prestado' WHERE cve_bien = :id")
                 ->execute([':id' => $prestamo['cve_bien']]);
+
+            Notificaciones::crear(
+                $pdo,
+                (int) $prestamoActual['cve_persona_solicita'],
+                'Préstamo aprobado',
+                'Tu solicitud del préstamo #' . $id . ' fue aprobada.',
+                'prestamo',
+                $id
+            );
 
             Logger::info("Préstamo aprobado (aceptado)", ['cve_prestamo' => $id]);
 
@@ -411,6 +440,15 @@ class PrestamosController{
 
             $pdo->commit();
 
+            Notificaciones::crear(
+                $pdo,
+                (int) $prestamoActual['cve_persona_solicita'],
+                'Préstamo rechazado',
+                'Tu solicitud del préstamo #' . $id . ' fue rechazada.',
+                'prestamo',
+                $id
+            );
+
             Logger::info("Préstamo rechazado", ['cve_prestamo' => $id]);
 
             Flight::json(ResponseFormatter::success(['message' => "Préstamo rechazado correctamente"]));
@@ -471,6 +509,32 @@ class PrestamosController{
                 )")->execute([':id' => $id]);
             }
 
+            $solicitante = (int) $prestamoActual['cve_persona_solicita'];
+            $encargado = (int) ($prestamoActual['cve_persona_encargado'] ?? 0)
+                ?: (int) ($prestamoActual['cve_encargado'] ?? 0);
+            Notificaciones::crear(
+                $pdo,
+                $solicitante,
+                $isAdmin ? 'Préstamo devuelto' : 'Devolución registrada',
+                $isAdmin
+                    ? 'El préstamo #' . $id . ' quedó devuelto.'
+                    : 'Tu devolución del préstamo #' . $id . ' está pendiente de aceptación.',
+                'prestamo',
+                $id
+            );
+            if ($encargado > 0 && $encargado !== $solicitante) {
+                Notificaciones::crear(
+                    $pdo,
+                    $encargado,
+                    $isAdmin ? 'Préstamo devuelto' : 'Devolución pendiente',
+                    $isAdmin
+                        ? 'El préstamo #' . $id . ' quedó devuelto.'
+                        : 'El préstamo #' . $id . ' tiene una devolución pendiente de aceptar.',
+                    'prestamo',
+                    $id
+                );
+            }
+
             Logger::info("Préstamo marcado como $nuevoEstado", ['cve_prestamo' => $id, 'admin' => $isAdmin]);
 
             $mensaje = $isAdmin ? "Préstamo devuelto correctamente" : "Solicitud de devolución registrada, pendiente de aceptación";
@@ -523,6 +587,15 @@ class PrestamosController{
                 SELECT cve_bien FROM prestamos WHERE cve_prestamo = :id
             )")->execute([':id' => $id]);
 
+            Notificaciones::crear(
+                $pdo,
+                (int) $prestamoActual['cve_persona_solicita'],
+                'Devolución aceptada',
+                'La devolución del préstamo #' . $id . ' fue aceptada.',
+                'prestamo',
+                $id
+            );
+
             Logger::info("Devolución aceptada", ['cve_prestamo' => $id]);
 
             Flight::json(ResponseFormatter::success(['message' => "Devolución aceptada correctamente"]));
@@ -567,6 +640,15 @@ class PrestamosController{
                 Flight::json(ResponseFormatter::error("No se encontró una devolución pendiente con ese ID."), 404);
                 return;
             }
+
+            Notificaciones::crear(
+                $pdo,
+                (int) $prestamoActual['cve_persona_solicita'],
+                'Devolución rechazada',
+                'La devolución del préstamo #' . $id . ' fue rechazada; el bien sigue prestado.',
+                'prestamo',
+                $id
+            );
 
             Logger::info("Devolución rechazada", ['cve_prestamo' => $id]);
 

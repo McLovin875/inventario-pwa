@@ -15,6 +15,7 @@ import { AuditoriasPage } from '@/pages/AuditoriasPage';
 import { AuditoriaDetallePage } from '@/pages/AuditoriaDetallePage';
 import { ReportesPage } from '@/pages/ReportesPage';
 import { AdministracionPage } from '@/pages/AdministracionPage';
+import { NotificacionesPage } from '@/pages/NotificacionesPage';
 import { SinPermisoPage } from '@/pages/SinPermisoPage';
 import { NoEncontradoPage } from '@/pages/NoEncontradoPage';
 
@@ -144,6 +145,14 @@ export function App() {
           element={
             <RutaProtegida capacidad="verEstado">
               <AdministracionPage />
+            </RutaProtegida>
+          }
+        />
+        <Route
+          path="/notificaciones"
+          element={
+            <RutaProtegida>
+              <NotificacionesPage />
             </RutaProtegida>
           }
         />

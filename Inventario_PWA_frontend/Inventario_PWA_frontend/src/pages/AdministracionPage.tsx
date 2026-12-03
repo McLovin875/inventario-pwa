@@ -4,8 +4,10 @@ import { api, mensajeDeError } from '@/lib/api';
 import { puede } from '@/lib/capacidades';
 import { useAuthStore } from '@/stores/auth';
 import { Cargando, EstadoVacio, MensajeError } from '@/components/Estados';
+import { PersonalAdmin } from '@/components/PersonalAdmin';
+import { RespaldosAdmin } from '@/components/RespaldosAdmin';
 
-type Pestana = 'estado' | 'usuarios' | 'catalogos';
+type Pestana = 'estado' | 'usuarios' | 'catalogos' | 'personal' | 'respaldos';
 
 interface Usuario {
   cve_usuario: number;
@@ -36,6 +38,11 @@ interface EstadoSistema {
 
 const ENTIDADES = [
   { valor: 'edificio', etiqueta: 'Edificio', campos: ['nombre', 'abreviatura'] },
+  { valor: 'aula', etiqueta: 'Aula', campos: ['nombre', 'capacidad', 'cve_edificio', 'cve_tipo_aula'] },
+  { valor: 'tipo_aula', etiqueta: 'Tipo de aula', campos: ['nombre'] },
+  { valor: 'carrera', etiqueta: 'Carrera', campos: ['clave', 'nombre'] },
+  { valor: 'puesto', etiqueta: 'Puesto', campos: ['clave', 'nombre', 'descripcion'] },
+  { valor: 'clasificacion', etiqueta: 'Clasificación', campos: ['clave', 'nombre', 'descripcion'] },
   { valor: 'tipos_bien', etiqueta: 'Tipo de bien', campos: ['clave', 'nombre'] },
   { valor: 'familias_articulos', etiqueta: 'Familia', campos: ['clave', 'nombre', 'cve_tipo'] },
   { valor: 'articulos', etiqueta: 'Artículo', campos: ['clave', 'nombre', 'cve_familia'] },
@@ -169,6 +176,8 @@ export function AdministracionPage() {
   if (puedeAdministrar) {
     pestanas.push({ id: 'usuarios', etiqueta: 'Usuarios y roles' });
     pestanas.push({ id: 'catalogos', etiqueta: 'Catálogos' });
+    pestanas.push({ id: 'personal', etiqueta: 'Personal y responsables' });
+    pestanas.push({ id: 'respaldos', etiqueta: 'Respaldos' });
   }
 
   return (
@@ -221,7 +230,7 @@ export function AdministracionPage() {
                 <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Actualizado</p>
                 <p className="mt-1 text-sm text-slate-700">{estado.data.data.server_time}</p>
                 <p className="mt-1 text-xs text-slate-400">
-                  Los respaldos los administra Supabase; esta pantalla solo muestra el estado actual.
+                  Los respaldos se administran desde la pestaña Respaldos.
                 </p>
               </div>
             </div>
@@ -380,9 +389,12 @@ export function AdministracionPage() {
                   </div>
                 )}
               </section>
-            ))}
+            )          )}
         </div>
       )}
+
+      {pestana === 'personal' && puedeAdministrar && <PersonalAdmin />}
+      {pestana === 'respaldos' && puedeAdministrar && <RespaldosAdmin />}
     </div>
   );
 }
