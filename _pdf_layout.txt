@@ -4,15 +4,15 @@ Universidad tecnológica de la costa
  Desarrollo Web Integral
  Gestión de Inventario
  Nombre del equipo:
- Daniel de Leon Franco
- Kevin Santiago Quintero Arreola
- Victor Ariel Soto Rodriguez
- Salvador Antonio Gonzalez Aguirre
+ Cristiam Garcia Meza
+ Gerardo Sanchez Barragan
+ Emmanuel de Jesus Ramirez Franco
+ Omar Alejandro Lopez Camacho
  Nombre del docente:
  MIA. César Geovanni Machuca Pereida
  Grupo
- IDGS 92
- 16/06/2026
+ IDGS 102
+ 03/12/2026
 
 === PAGE 2 ===
 1. índice General:
