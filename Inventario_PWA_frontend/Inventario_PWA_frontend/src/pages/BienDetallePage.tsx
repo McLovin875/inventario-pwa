@@ -94,7 +94,7 @@ export function BienDetallePage() {
     mutationFn: () =>
       api(`/bienes/${cveBien}/incidencias`, {
         method: 'POST',
-        body: { observaciones: observacion, estado_fisico: formulario.estado_fisico },
+        body: { observaciones: observacion },
       }),
     onSuccess: async () => {
       setObservacion('');
@@ -226,7 +226,7 @@ export function BienDetallePage() {
                   value={formulario[clave]}
                   onChange={(evento) => setFormulario({ ...formulario, [clave]: evento.target.value })}
                   className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-                  required
+                  required={clave === 'nombre'}
                 />
               </label>
             ))}

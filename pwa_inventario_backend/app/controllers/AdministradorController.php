@@ -607,21 +607,6 @@ class AdministradorController
             if (empty($data['nombre'])) {
                 $errors[] = ['field' => 'nombre', 'message' => 'El nombre del bien es obligatorio'];
             }
-            if (empty($data['cve_aula'])) {
-                $errors[] = ['field' => 'cve_aula', 'message' => 'El aula es obligatoria'];
-            }
-            if (empty($data['no_serie'])) {
-                $errors[] = ['field' => 'no_serie', 'message' => 'El número de serie es obligatorio'];
-            }
-            if (empty($data['cve_articulo'])) {
-                $errors[] = ['field' => 'cve_articulo', 'message' => 'El artículo es obligatorio'];
-            }
-            if (empty($data['cve_encargado'])) {
-                $errors[] = ['field' => 'cve_encargado', 'message' => 'El encargado es obligatorio'];
-            }
-            if (empty($data['costo_unitario']) && !isset($data['costo_unitario'])) {
-                $errors[] = ['field' => 'costo_unitario', 'message' => 'El costo unitario es obligatorio'];
-            }
 
             if (!empty($errors)) {
                 Flight::json(ResponseFormatter::validationError($errors), 400);
@@ -727,14 +712,14 @@ class AdministradorController
                 ':codigo_barras'  => $codigo_barras_final,
                 ':nfc'            => $data['nfc'] ?? null,
                 ':codigo_qr'      => $data['codigo_qr'] ?? null,
-                ':no_serie'       => $data['no_serie'],
+                ':no_serie'       => $data['no_serie'] ?? null,
                 ':no_factura'     => $data['no_factura'] ?? null,
                 ':descripcion'    => $data['descripcion'] ?? null,
                 ':cve_modelo'     => $cveModelo,
-                ':cve_articulo'   => (int)$data['cve_articulo'],
-                ':costo_unitario' => (float)$data['costo_unitario'],
-                ':cve_aula'       => (int)$data['cve_aula'],
-                ':cve_encargado'  => (int)$data['cve_encargado'],
+                ':cve_articulo'   => !empty($data['cve_articulo']) ? (int)$data['cve_articulo'] : null,
+                ':costo_unitario' => isset($data['costo_unitario']) && $data['costo_unitario'] !== '' ? (float)$data['costo_unitario'] : null,
+                ':cve_aula'       => !empty($data['cve_aula']) ? (int)$data['cve_aula'] : null,
+                ':cve_encargado'  => !empty($data['cve_encargado']) ? (int)$data['cve_encargado'] : null,
                 ':estado_fisico'  => $data['estado_fisico'] ?? 'bueno',
                 ':estado_prestamo' => $data['estado_prestamo'] ?? 'disponible',
                 ':cve_bien'       => $cve_bien

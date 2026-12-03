@@ -74,6 +74,11 @@ export function EscanerPage() {
     [detener, aula],
   );
 
+  const referenciaALeer = useRef(alLeerCodigo);
+  useEffect(() => {
+    referenciaALeer.current = alLeerCodigo;
+  }, [alLeerCodigo]);
+
   async function leerNfc() {
     setNfcError(null);
     try {
@@ -96,7 +101,8 @@ export function EscanerPage() {
 
       const lector = new ConstructorNfc();
       lector.addEventListener('reading', (evento) => {
-        const texto = String(evento.data?.records?.[0]?.data ?? '').trim();
+        const registro = evento.data?.records?.[0];
+        const texto = new TextDecoder().decode((registro?.data as ArrayBuffer | undefined) ?? new ArrayBuffer(0)).trim();
         if (texto) void alLeerCodigo(texto);
       });
       await lector.scan();
@@ -118,7 +124,9 @@ export function EscanerPage() {
         { facingMode: 'environment' },
         { fps: 10, qrbox: { width: 250, height: 250 } },
         (texto) => {
-          void alLeerCodigo(texto);
+          // Se lee por ref: el callback queda capturado al iniciar la camara, asi
+          // que toma el aula vigente en cada lectura y no el del arranque.
+          void referenciaALeer.current(texto);
         },
         () => {
           // Frames sin lectura: se ignoran a proposito.

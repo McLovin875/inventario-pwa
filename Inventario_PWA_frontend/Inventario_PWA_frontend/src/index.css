@@ -75,6 +75,16 @@ aside button.text-slate-600 {
   color: #cbd5e1;
 }
 
+/* Tarjeta de usuario dentro del riel oscuro: mantiene el fondo claro sin perder contraste. */
+aside .bg-slate-50 {
+  background-color: rgb(30 41 59 / 55%);
+}
+
+aside button.text-slate-600:hover {
+  background-color: rgb(244 63 94 / 12%) !important;
+  color: #fda4af !important;
+}
+
 /* Superficies y titulos con jerarquia, sin estridencias. */
 h1 {
   letter-spacing: -0.02em;

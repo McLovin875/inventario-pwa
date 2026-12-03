@@ -489,12 +489,33 @@ class PrestamosController{
         try {
             $pdo = self::getDb();
 
+            $user = Flight::get('user');
+            $rol = (string)($user->rol ?? '');
+            $cvePersona = (int)($user->cve_persona ?? 0);
+
+            $vista = (string)($_GET['vista'] ?? 'general');
+            if ($vista === 'general' && $rol !== 'Administrador') {
+                Flight::json(ResponseFormatter::forbidden('Solo los administradores pueden listar todos los préstamos'), 403);
+                return;
+            }
+
             $page = max(1, (int)($_GET['page'] ?? 1));
             $limit = min(100, max(1, (int)($_GET['limit'] ?? 50)));
             $offset = ($page - 1) * $limit;
 
-            $stmtCount = $pdo->prepare("SELECT COUNT(*) FROM prestamos p");
-            $stmtCount->execute();
+            $condiciones = [];
+            $parametros = [];
+            if ($vista === 'solicitados') {
+                $condiciones[] = 'p.cve_persona_solicita = :cve_persona';
+                $parametros[':cve_persona'] = $cvePersona;
+            } elseif ($vista === 'recibidos') {
+                $condiciones[] = 'b.cve_encargado = :cve_persona';
+                $parametros[':cve_persona'] = $cvePersona;
+            }
+            $filtro = $condiciones ? (' WHERE ' . implode(' AND ', $condiciones)) : '';
+
+            $stmtCount = $pdo->prepare("SELECT COUNT(*) FROM prestamos p" . $filtro);
+            $stmtCount->execute($parametros);
             $total = (int) $stmtCount->fetchColumn();
 
             $stmt = $pdo->prepare("
@@ -524,10 +545,11 @@ class PrestamosController{
                 LEFT JOIN aula a ON b.cve_aula = a.cve_aula
                 LEFT JOIN edificio e ON a.cve_edificio = e.cve_edificio
                 LEFT JOIN persona enc_p ON b.cve_encargado = enc_p.cve_persona
+                $filtro
                 ORDER BY p.fecha_solicitud DESC
                 LIMIT :limit OFFSET :offset
             ");
-            $stmt->execute([':limit' => $limit, ':offset' => $offset]);
+            $stmt->execute(array_merge($parametros, [':limit' => $limit, ':offset' => $offset]));
             
             $prestamos = $stmt->fetchAll(PDO::FETCH_ASSOC);
 

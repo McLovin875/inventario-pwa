@@ -316,8 +316,12 @@ export function traducirPeticion(ruta: string, opciones: Opciones): PeticionComp
   }
 
   if (camino === '/prestamos' && metodo === 'GET') {
+    const consultaActual = new URLSearchParams(parametros.toString());
+    if (parametros.get('vista')) {
+      consultaActual.set('vista', parametros.get('vista') as string);
+    }
     return {
-      ruta: `/prestamos?limit=${porPagina}&page=${pagina}`,
+      ruta: `/prestamos?${consultaActual.toString()}`,
       opciones,
       transformar: (json) => paginar(json, prestamoResumen, pagina, porPagina),
     };
